@@ -1,4 +1,4 @@
-import { film, image, type Media } from "./media";
+import { film, image, local, localFilm, type Media } from "./media";
 
 // A case study page. Add a new project as a new entry here; /work/[slug]
 // builds it with the same layout. Point its WORK items at it with caseStudy.
@@ -324,6 +324,97 @@ export const CASE_STUDIES: CaseStudy[] = [
     credits: [
       { role: "Brand, film and website", name: "Daniekeys Studios" },
       { role: "Made with", name: "Claude" },
+    ],
+    next: { title: "Ona Gallery", href: "/work/ona-gallery", media: local("/media/ona-gallery/gallery-wall.jpg", "Ona title wall") },
+  },
+  {
+    slug: "ona-gallery",
+    title: "Ona Gallery",
+    kind: "Studio concept",
+    industry: "Arts and culture",
+    year: 2026,
+    intro:
+      "A contemporary art gallery in Lagos whose logo is redrawn for every exhibition. A studio concept, so the gallery, the artists and the shows are samples.",
+    hero: localFilm("/media/ona-gallery/launch.mp4", "/media/ona-gallery/launch-poster.jpg", "Ona Gallery launch film"),
+    heroBg: "#0E0E0E",
+    services: "Naming, brand identity, motion, launch film, website, toolkit",
+    team: "Daniekeys Studios",
+    brief:
+      "Ona shows contemporary art from Lagos and the wider continent, with a new exhibition every eight weeks. We set the brief ourselves: a gallery brand that makes room for the artists and still looks like nobody else in the city.",
+    challenge:
+      "Gallery brands usually go quiet and white so the art can speak. Ona needed that respect for the work, plus something Lagos would recognise on a poster wall from across the road.",
+    approach:
+      "Ọnà is Yoruba for art, design and pattern. The logo is drawn on a module grid, and every show gives us one new module taken from the work itself: okoto rings for an adire show, a breeze block for Lagos modernism, the danfo's two black bands for a sound piece about one bus route. One red module never moves. In motion the sign repaints row by row, like a painter changing it overnight.",
+    gallery: [
+      { type: "full", media: local("/media/ona-gallery/gallery-wall.jpg", "A white gallery wall with the Ona logo in breeze block modules and the Breeze Block title"), ratio: "3/2" },
+      { type: "line", text: "Every exhibition redraws our logo." },
+      { type: "full", media: localFilm("/media/ona-gallery/motion-loop.mp4", "/media/ona-gallery/motion-loop-poster.jpg", "The Ona logo repainting row by row for each show"), ratio: "16/9" },
+      { type: "section", label: "The system", text: "One grid, one red module, and a new module for every show. Archivo condensed for the names, Courier for the labels on the wall." },
+      { type: "full", media: local("/media/ona-gallery/identity.jpg", "Ona identity system: the grid, the modules and the type"), ratio: "1400/2012", narrow: true },
+      { type: "full", media: local("/media/ona-gallery/routes.jpg", "Ona logo routes, round one"), ratio: "1360/530" },
+      { type: "full", media: local("/media/ona-gallery/posters.jpg", "Three exhibition posters: Eleko, Breeze Block, Danfo Frequencies"), ratio: "1500/794" },
+      { type: "section", label: "In the rooms", text: "The show's logo is cut in vinyl for the title wall and peeled off when the show closes. Every catalogue prints the module at full size." },
+      { type: "pair", media: [local("/media/ona-gallery/gallery-vinyl.jpg", "Danfo Frequencies title wall, a visitor walking past"), local("/media/ona-gallery/catalogue.jpg", "A hand turning a page of catalogue 03")], ratio: "4/5" },
+      { type: "pair", media: [local("/media/ona-gallery/facade.jpg", "The gallery facade with the logo in 51 steel modules, rendered"), local("/media/ona-gallery/catalogues-render.jpg", "Catalogues in light through a breeze block screen, rendered")], ratio: "16/11" },
+      { type: "section", label: "On the street", text: "Every opening goes up on the street a week early: a board on the way into Victoria Island, the bus stops, and a wall of wheatpaste near the market." },
+      { type: "full", media: local("/media/ona-gallery/wildposting.jpg", "Ona posters pasted on a street wall"), ratio: "3/4", narrow: true },
+      { type: "pair", media: [local("/media/ona-gallery/billboard.jpg", "Billboard: Every exhibition redraws our logo"), local("/media/ona-gallery/busstop.jpg", "Bus stop poster for Danfo Frequencies")], ratio: "4/3" },
+      { type: "section", label: "Things to keep", text: "A tote in the breeze block module and a tee with the house logo, sold at the desk and online." },
+      { type: "pair", media: [local("/media/ona-gallery/tote.jpg", "Ona tote bag in the breeze block module"), local("/media/ona-gallery/tee.jpg", "Black tee with the white Ona house logo")], ratio: "3/2" },
+      { type: "section", label: "Module maker", text: "A small tool for the team and for school visits: draw a module, roll the dice, then watch the logo repaint with it and check it still reads at 24 pixels." },
+      { type: "full", media: local("/media/ona-gallery/module-maker.jpg", "The Ona module maker"), ratio: "1360/900" },
+      { type: "section", label: "The website", text: "Pick a show and the logo repaints with its module. Then the rooms, the route, the programme, the street posters and the shop." },
+      { type: "site", slug: "ona-gallery" },
+    ],
+    credits: [
+      { role: "Brand, film and website", name: "Daniekeys Studios" },
+      { role: "Made with", name: "Claude" },
+      { role: "Street and room photography", name: "Unsplash, with the brand added by the studio" },
+    ],
+    next: { title: "Wuta", href: "/work/wuta", media: local("/media/wuta/billboard-sky.jpg", "Wuta billboard: Marked at the grill") },
+  },
+  {
+    slug: "wuta",
+    title: "Wuta",
+    kind: "Studio concept",
+    industry: "Food and drink",
+    year: 2026,
+    intro:
+      "Suya by fire. A grill brand for Lagos, with London next, where every mark is burned in with a hot iron. A studio concept, so the grills, prices and places are samples.",
+    hero: localFilm("/media/wuta/launch.mp4", "/media/wuta/launch-poster.jpg", "Wuta launch film"),
+    heroBg: "#17110D",
+    services: "Naming, brand identity, packaging, launch film, website",
+    team: "Daniekeys Studios",
+    brief:
+      "Wuta is Hausa for fire. It is a late-night suya grill with three spots in Lagos and one planned for Peckham. We set the brief ourselves: a food brand that tastes of smoke before you open the wrap.",
+    challenge:
+      "Suya is sold everywhere, mostly under hand-painted signs, and new food brands tend to go glossy and lose the street. Wuta had to feel like the grill at midnight and still work on a billboard and a London high street.",
+    approach:
+      "We don't print our logo, we burn it. The wordmark is bent like a branding iron, and a set of five irons, the Bar W, a yaji pepper, an onion ring, a flame and a skewer, marks every wrap, box and bag at the grill. Kraft and newsprint carry the burns, char and ember carry the type. The line: the fire leaves its mark.",
+    gallery: [
+      { type: "full", media: local("/media/wuta/billboard-sky.jpg", "Roadside billboard: Marked at the grill"), ratio: "3/2" },
+      { type: "line", text: "The fire leaves its mark." },
+      { type: "section", label: "The irons", text: "Five irons, burned in a grid like adire. Big Shoulders for the shouting, Bricolage Grotesque for everything you read." },
+      { type: "full", media: local("/media/wuta/identity.jpg", "Wuta identity: logo suite, palette, type and the iron set"), ratio: "1400/1690", narrow: true },
+      { type: "full", media: local("/media/wuta/routes.jpg", "Wuta logo routes, round one"), ratio: "1400/800" },
+      { type: "section", label: "Marked at the grill", text: "No sticker printer, no stock of printed bags. The iron is the brand, so every pack comes out a little different, like the sticks inside." },
+      { type: "pair", media: [local("/media/wuta/bag.jpg", "Kraft bag burned with the wordmark and the Bar W"), local("/media/wuta/box.jpg", "Takeaway box with a burnt newsprint order ticket")], ratio: "4/5" },
+      { type: "full", media: local("/media/wuta/packaging.jpg", "Wrap burned with the iron grid and the box seared with the Bar W"), ratio: "1400/1000" },
+      { type: "section", label: "At the grill", text: "The grill sits in the window, so the brand starts with the fire itself." },
+      { type: "pair", media: [local("/media/wuta/grill.jpg", "Suya turned over open flames"), local("/media/wuta/grill-crew.jpg", "A grill cook working the coals at night")], ratio: "4/5" },
+      { type: "full", media: local("/media/wuta/shopfront.jpg", "People queuing at night under the Wuta sign"), ratio: "3/2" },
+      { type: "full", media: local("/media/wuta/menu-board.jpg", "Wuta menu board"), ratio: "1400/1000" },
+      { type: "section", label: "Seen around Lagos", text: "Kraft and char by day, lit panels by night, always close to a grill." },
+      { type: "pair", media: [local("/media/wuta/billboard-dusk.jpg", "Billboard at dusk: The fire leaves its mark"), local("/media/wuta/busshelter.jpg", "Bus shelter poster at night: Open till 2 a.m.")], ratio: "3/4" },
+      { type: "full", media: local("/media/wuta/posts.jpg", "Wuta launch posts"), ratio: "1400/760" },
+      { type: "full", media: local("/media/wuta/tee.jpg", "The grill crew tee"), ratio: "4/5", narrow: true },
+      { type: "section", label: "The website", text: "Big condensed type on char and ember bands. The burned ticket on the hero, the menu in naira, the packaging, the boards, the grills and the shop." },
+      { type: "site", slug: "wuta" },
+    ],
+    credits: [
+      { role: "Brand, film and website", name: "Daniekeys Studios" },
+      { role: "Made with", name: "Claude" },
+      { role: "Food and street photography", name: "Unsplash, with the brand added by the studio" },
     ],
     next: { title: "Daniekeys Studios", href: "/work/daniekeys-studios", media: image("daniekeys-billboard", "Daniekeys billboard at dusk") },
   },

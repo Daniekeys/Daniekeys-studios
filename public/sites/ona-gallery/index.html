@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ona Gallery, Lagos</title>
+<meta name="claude:search" content="A concept website for Ona Gallery, a fictional contemporary art gallery in Lagos. The logo is drawn on a module grid and redraws itself row by row for each exhibition; the page shows the current show, an archive of past show logos, an artist roll call, visit details and a shop. Swiss typographic style in black, white and one red, with rendered photographs of the building and catalogues.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Ona Gallery, Lagos. A studio concept by Daniekeys Studios.">
+<link rel="preload" href="/sites/ona-gallery/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var H=document.documentElement,k='mo-'+location.pathname.split('/')[2],s=null;try{s=localStorage.getItem(k)}catch(e){}if(s==='0'){H.classList.add('mo-still');return}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;H.classList.add('mo');var first=true;try{first=!sessionStorage.getItem(k+'-i');sessionStorage.setItem(k+'-i','1')}catch(e){}if(first&&window.self===window.top)H.classList.add('intro')})()</script>
+<style>
+@font-face{font-family:Archivo;src:url(/sites/ona-gallery/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(/sites/ona-gallery/fonts/courier-prime.woff2) format("woff2");font-weight:400;font-display:swap}
+/* VOICE: a Lagos gallery that lets the work talk; short, precise, curious
+   IDEA: the site behaves like the gallery's sign being repainted: the logo redraws row by row for each show
+   PICTURE: the live module logo as hero, then rendered photographs of the identity in the world (Almeida & Dale trace)
+   COLOUR and TYPE: black #0E0E0E, white, one red #E4261B per surface; Archivo condensed display, Archivo text, Courier Prime only for object labels
+   LAYOUT: 12 column Swiss grid, full-bleed image bands, a roll call of names, an index archive */
+:root{color-scheme:light;--k:#0E0E0E;--w:#fff;--r:#E4261B;--p:#F4F3EF;--g:#8b8b88}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--w);color:var(--k);font:17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px)}
+.disp{font-weight:700;font-stretch:75%;line-height:.92;letter-spacing:-.005em}
+.lab{font-family:"Courier Prime",ui-monospace,monospace;font-size:14px;line-height:1.4}
+.small{font-size:14px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--w);border-bottom:1px solid var(--k)}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font-weight:600;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:46px;height:auto}
+nav.main{display:flex;gap:28px;margin-left:auto}
+nav.main a{text-decoration:none;font-size:16px}
+nav.main a:hover{color:var(--r)}
+.open{font-size:14px;color:var(--g);margin-left:28px;white-space:nowrap}
+.menu-btn{display:none;margin-left:auto;font:600 16px Archivo,sans-serif;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--r);color:var(--k);display:none;flex-direction:column;padding:20px max(4vw,16px)}
+.sheet.on{display:flex}
+.sheet button{align-self:flex-end;font:600 16px Archivo,sans-serif;background:none;border:0;min-height:44px;cursor:pointer}
+.sheet a{display:block;text-decoration:none;font-weight:800;font-stretch:62%;font-size:clamp(64px,19vw,140px);line-height:.88}
+.sheet a:nth-child(odd){color:var(--w)}
+/* hero */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:20px 0 0}
+.chip{border:1px solid #d8d8d4;padding:10px;display:flex;flex-direction:column;gap:8px;text-decoration:none;cursor:pointer;background:var(--w);font:inherit;text-align:left;min-height:44px}
+.chip.dark{background:var(--k);color:var(--w);border-color:var(--k)}
+.chip svg{width:100%;height:auto;max-height:54px}
+.chip span{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.chip[aria-pressed=true]{outline:2px solid var(--r);outline-offset:2px}
+.hero{padding:clamp(28px,4vw,56px) 0 clamp(20px,3vw,40px)}
+.biglogo{width:100%}
+.biglogo svg{width:100%;height:auto;display:block}
+.now{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:end;padding:28px 0 clamp(28px,4vw,56px);border-bottom:1px solid var(--k)}
+.now .kick{color:var(--r);font-weight:600;font-size:15px;margin:0 0 8px}
+.now h1{font-size:clamp(56px,9vw,148px);margin:0}
+.now .meta{display:grid;gap:4px;font-size:18px}
+.now .meta b{font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--k);color:var(--w);text-decoration:none;font-weight:600;margin-top:16px;width:max-content}
+.btn:hover{background:var(--r)}
+.bleed{position:relative}
+.bleed figcaption{position:absolute;left:max(4vw,16px);bottom:16px;background:var(--w);padding:8px 10px;max-width:min(560px,80%)}
+/* numerals */
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding-block:clamp(40px,6vw,96px);border-bottom:1px solid var(--k)}
+.num{position:relative;font-size:clamp(160px,26vw,380px);margin:0;line-height:.8}
+.num{display:inline-block;align-self:start}.num i{position:absolute;left:.16em;bottom:-.16em;width:.12em;height:.12em;background:var(--r)}
+.feature h2{font-size:clamp(36px,4.4vw,64px);margin:0 0 18px}
+.feature p{max-width:56ch;margin:0 0 14px}
+.feature .lab{border-top:1px solid var(--k);padding-top:10px;margin-top:22px;max-width:56ch}
+/* roll call */
+.roll{background:var(--k);color:var(--w);padding:clamp(48px,7vw,110px) 0}
+.roll p.lab{color:#9a9a96;margin:0 0 22px}
+.roll ul{list-style:none;margin:0;padding:0}
+.roll li{font-weight:700;font-stretch:62%;font-size:clamp(44px,8.2vw,128px);line-height:.9;color:#5f5f5c;text-transform:uppercase;transition:color .1s}
+.roll li.end{color:var(--w)}
+.roll li:hover{color:var(--w)}
+.roll li.red{color:var(--r)}
+.roll small{display:block;margin-top:22px;color:#9a9a96;font-size:14px}
+/* pair */
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;padding-block:12px}
+.pair figure{margin:0;background:var(--p);display:flex;flex-direction:column}.pair img{flex:1;object-fit:cover;min-height:0}
+.pair figcaption{padding:10px 12px}
+/* archive */
+.arch{padding-block:clamp(48px,6vw,96px)}
+.arch h2{font-size:clamp(40px,5vw,72px);margin:0 0 8px}
+.arch .sub{margin:0 0 28px;color:#555}
+.row{display:grid;grid-template-columns:60px minmax(0,3fr) minmax(0,2fr) minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center;border-top:1px solid var(--k);padding:16px 0;cursor:pointer}
+.row:last-child{border-bottom:1px solid var(--k)}
+.row .t{font-weight:700;font-stretch:75%;font-size:clamp(28px,3vw,44px);line-height:1}
+.row svg{width:100%;max-width:240px;height:auto;justify-self:end}
+.row:hover .t{color:var(--r)}
+.row.next{cursor:default;color:#8b8b88}
+.row.next svg{opacity:.35}
+/* name */
+.name{background:var(--p);padding:clamp(48px,7vw,110px) 0}
+.name .g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px;align-items:center}
+.word{font-weight:700;font-stretch:75%;font-size:clamp(120px,22vw,320px);line-height:.85;margin:0;position:relative;display:inline-block}
+.word .L{position:relative;display:inline-block}
+.word i{position:absolute;width:.11em;height:.11em;left:50%;transform:translateX(-50%)}
+.word .below{background:var(--r);bottom:-.1em}
+.word .above{background:var(--k);top:.03em}
+.name p{max-width:52ch}
+/* visit and shop */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--k)}
+.vs>div{padding:clamp(32px,4vw,64px) max(4vw,16px)}
+.vs>div+div{border-left:1px solid var(--k)}
+.vs h2{font-size:clamp(40px,5vw,72px);margin:0 0 18px}
+.vs dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+.vs dt{font-weight:600}
+.vs dd{margin:0}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.item{border:1px solid #d8d8d4;padding:10px}
+.item svg{width:100%;height:auto;display:block;aspect-ratio:3/4}
+.item b{display:block;margin-top:8px;font-size:15px}
+.item span{font-size:14px;color:#555;white-space:nowrap}
+footer{background:var(--k);color:var(--w);padding:clamp(40px,5vw,80px) 0 28px}
+footer .fl{width:min(720px,100%)}
+footer .fl svg{width:100%;height:auto}
+footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;margin-top:32px;font-size:14px;color:#bdbdb9}
+
+/* real photo sections */
+.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;padding-block:12px}
+.room figure,.street figure,.field figure{margin:0;background:var(--p);display:flex;flex-direction:column;position:relative}
+.room img,.street img,.field img{flex:1;object-fit:cover;min-height:0;width:100%;height:100%}
+.room figcaption,.street figcaption,.field figcaption{padding:10px 12px}
+.room .tall img{aspect-ratio:2/3;object-position:82% center}
+.room .side{display:grid;grid-template-rows:auto auto;gap:12px}
+.room .side img{aspect-ratio:3/2}
+.field{padding-block:clamp(40px,6vw,96px);border-bottom:1px solid var(--k)}
+.field h2{font-size:clamp(36px,4.4vw,64px);margin:0 0 8px}
+.field .sub{margin:0 0 24px;color:#555;max-width:60ch}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fgrid img{aspect-ratio:4/5}
+.street{background:var(--k);color:var(--w);padding:clamp(48px,7vw,110px) 0}
+.street h2{font-size:clamp(44px,6vw,96px);margin:0 0 10px}
+.street .sub{color:#bdbdb9;margin:0 0 30px;max-width:60ch}
+.sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;gap:12px}
+.sgrid figure{background:#1c1c1b}
+.sgrid .a{grid-row:span 2}.sgrid .a img{aspect-ratio:3/4}
+.sgrid .b img,.sgrid .c img{aspect-ratio:3/2}
+.street figcaption{color:#bdbdb9}
+.prog{padding-block:clamp(48px,6vw,96px);border-bottom:1px solid var(--k)}
+.prog h2{font-size:clamp(40px,5vw,72px);margin:0 0 24px}
+.ev{display:grid;grid-template-columns:160px minmax(0,4fr) minmax(0,3fr) auto;gap:20px;align-items:baseline;border-top:1px solid var(--k);padding:18px 0}
+.ev:last-child{border-bottom:1px solid var(--k)}
+.ev .d{font-weight:600}
+.ev .t{font-weight:700;font-stretch:75%;font-size:clamp(26px,2.6vw,38px);line-height:1}
+.ev .f{color:var(--r);font-weight:600;white-space:nowrap}
+.vs .fac{margin:22px 0 0}
+.vs .fac img{aspect-ratio:16/10;object-fit:cover}
+.items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.item img{aspect-ratio:4/3;object-fit:cover;object-position:center top}
+.friends{background:var(--r);color:var(--k);padding:clamp(48px,6vw,96px) 0}
+.friends .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end}
+.friends h2{font-size:clamp(48px,7vw,112px);margin:0}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tier{background:var(--w);padding:18px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.tier b{font-weight:700;font-stretch:75%;font-size:32px;line-height:1}
+.tier .p{font-weight:600}
+.tier span{font-size:15px}
+.credit{font-size:13px;color:#8b8b88}
+@media(max-width:900px){.room,.sgrid,.friends .g{grid-template-columns:1fr}.sgrid .a{grid-row:auto}.fgrid{grid-template-columns:1fr 1fr}.ev{grid-template-columns:1fr;gap:4px}.tiers{grid-template-columns:1fr}}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}.items{grid-template-columns:1fr!important}}
+
+@media(max-width:900px){nav.main,.open{display:none}.menu-btn{display:block}.now,.feature,.pair,.name .g,.vs{grid-template-columns:1fr}.vs>div+div{border-left:0;border-top:1px solid var(--k)}.row{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}.row .a,.row .d{display:none}}
+@media(max-width:600px){.chip span{flex-direction:column}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.bleed figcaption{position:static;max-width:none}.row{grid-template-columns:36px minmax(0,1fr)}.row svg{grid-column:1/-1;justify-self:start;max-width:200px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* MOTION. Transform and opacity only, so the GPU does the work. Scroll-linked parts use CSS scroll timelines (off the main thread). */
+.mo-bar{position:fixed;left:0;top:0;right:0;height:3px;z-index:60;background:var(--mo-accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@supports (animation-timeline:scroll()){.mo-bar{animation:mo-grow linear both;animation-timeline:scroll(root)}}
+@keyframes mo-grow{to{transform:scaleX(1)}}
+html.mo header{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+html.mo.mo-hd header{transform:translateY(-110%)}
+/* lines rise out of a mask */
+.ln{display:block;overflow:hidden;padding:.08em 0 .06em;margin:-.08em 0 -.06em}
+html.mo .ln>.li{display:block;transform:translateY(108%);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*90ms + var(--d,0ms))}
+html.mo .in .ln>.li,html.mo .ln.in>.li{transform:none}
+/* soft rise */
+html.mo [data-m=rise]{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*80ms + var(--d,0ms))}
+html.mo [data-m=rise].in{opacity:1;transform:none}
+/* stagger children */
+html.mo [data-m=kids]>*{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*70ms + var(--d,0ms))}
+html.mo [data-m=kids].in>*{opacity:1;transform:none}
+/* image wipe: a cover the colour of the section slides off, the photo settles from a slight zoom */
+[data-m=wipe]{position:relative}
+html.mo [data-m=wipe]::after{content:"";position:absolute;inset:0;z-index:3;background:var(--mo-cover);transform-origin:var(--mo-origin,50% 0%);transition:transform 1.25s cubic-bezier(.77,0,.18,1);transition-delay:calc(var(--i,0)*110ms);pointer-events:none}
+html.mo [data-m=wipe].in::after{transform:var(--mo-off,scaleY(0))}
+html.mo [data-m=wipe] img{scale:1.16;transition:scale 1.8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*110ms + 150ms)}
+html.mo [data-m=wipe].in img{scale:1}
+/* parallax inside clipped frames */
+@supports (animation-timeline:view()){
+ html.mo [data-px] img,html.mo img[data-px]{animation:mo-px linear both;animation-timeline:view();animation-range:cover}
+ html.mo [data-px].in img{scale:1.1}
+}
+@keyframes mo-px{from{translate:0 calc(var(--px,6%) * -1)}to{translate:0 var(--px,6%)}}
+@media (hover:hover){[data-m=wipe] img{transition:scale .9s cubic-bezier(.16,1,.3,1)}html.mo [data-m=wipe]:not([data-px]).in:hover img{scale:1.04}}
+/* motion switch */
+.mo-sw{position:fixed;right:16px;bottom:16px;z-index:2147483646;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:0;cursor:pointer;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;background:var(--mo-sw-bg);color:var(--mo-sw-fg);box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.mo-sw i{width:8px;height:8px;border-radius:50%;background:var(--mo-accent)}
+html:not(.mo) .mo-sw i{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+html.mo-still *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.mo-intro{display:none!important}}
+:root{--mo-accent:#E4261B;--mo-cover:#fff;--mo-sw-bg:#0E0E0E;--mo-sw-fg:#fff;--mo-origin:100% 50%;--mo-off:scaleX(0)}
+.street,.roll{--mo-cover:#0E0E0E}
+.room figure,.street figure,.field figure,.bleed{overflow:hidden}
+/* intro: the sign is blank, then repaints row by row */
+.mo-intro{display:none}
+html.mo.intro .mo-intro{position:fixed;inset:0;z-index:2147483647;display:grid;grid-template-rows:repeat(7,1fr);pointer-events:none;animation:mo-gone 0s linear 2.2s both}
+.mo-intro span{display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,16px);background:#0E0E0E;color:#fff;font:14px/1 "Courier Prime",ui-monospace,monospace;transform-origin:100% 50%;animation:mo-row .8s cubic-bezier(.77,0,.18,1) both;animation-delay:calc(.75s + var(--r)*75ms);margin-bottom:-1px}
+.mo-intro span.red{background:#E4261B}
+@keyframes mo-row{to{transform:scaleX(0)}}
+@keyframes mo-gone{to{visibility:hidden}}
+html.mo.intro{--d0:1.25s}
+html.mo .strip{--d:calc(var(--d0,0s) + .1s)}
+html.mo .now{--d:calc(var(--d0,0s) + .35s)}
+html.mo .bleed{--i:0}
+html.mo.intro .bleed::after{transition-delay:1.5s}html.mo.intro .bleed img{transition-delay:1.6s}
+/* parallax on the title wall */
+.bleed{--px:7%}
+/* field photos drift at different speeds */
+@supports (animation-timeline:view()){
+ html.mo .field .fgrid figure{animation:mo-col linear both;animation-timeline:view();animation-range:cover}
+ html.mo .field .fgrid figure:nth-child(2){--col:-56px}
+ html.mo .field .fgrid figure:nth-child(3){--col:28px}
+ html.mo .roll li:not(.end){color:#fff;animation:mo-focus linear both;animation-timeline:view();animation-range:cover}
+}
+@keyframes mo-col{from{translate:0 calc(var(--col,0px) * -1)}to{translate:0 var(--col,0px)}}
+@keyframes mo-focus{0%,22%{opacity:.28}46%,54%{opacity:1}78%,100%{opacity:.28}}
+@media (max-width:700px){html.mo .field .fgrid figure{animation:none}}
+/* the number and the dots */
+html.mo .num i{scale:0;transition:scale .7s cubic-bezier(.2,1.4,.4,1) .6s}
+html.mo .num.in i{scale:1}
+html.mo .word i{opacity:0;translate:0 -1.2em;transition:opacity .3s ease .7s,translate .9s cubic-bezier(.3,1.6,.5,1) .7s}
+html.mo .word.in i{opacity:1;translate:0 0}
+html.mo .word .below{transition-delay:.95s}
+/* info ticker */
+.mo-tick{background:#0E0E0E;color:#fff;overflow:hidden;border-block:1px solid #0E0E0E}
+.mo-tick div{display:flex;width:max-content;gap:28px;align-items:center;padding:14px 0;font:14px/1 "Courier Prime",ui-monospace,monospace;animation:mo-tick 55s linear infinite}
+.mo-tick b{width:9px;height:9px;background:#E4261B;flex:none}
+@keyframes mo-tick{to{transform:translateX(-50%)}}
+html:not(.mo) .mo-tick div{animation:none}
+.mo-intro small{font-size:14px}
+</style></head><body>
+<div class="mo-intro" aria-hidden="true"><span style="--r:0"><small>Ọnà Gallery, Lagos</small><small>Tuesday to Sunday</small></span><span style="--r:1"></span><span style="--r:2"></span><span style="--r:3" class=red></span><span style="--r:4"></span><span style="--r:5"><small>Now showing</small><small>03 Danfo Frequencies</small></span><span style="--r:6"></span></div>
+<header><div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Ona Gallery home"><span id="mini"></span>Ona Gallery</a>
+  <nav class="main" aria-label="Main"><a href="#now">Exhibitions</a><a href="#programme">Programme</a><a href="#artists">Artists</a><a href="#visit">Visit</a><a href="#shop">Shop</a></nav>
+  <span class="open">Open today 11:00 to 19:00</span>
+  <button class="menu-btn" id="mb" aria-expanded="false">Menu</button>
+</div></header>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu"><button id="mc">Close</button>
+  <a href="#now">Exhibitions</a><a href="#programme">Programme</a><a href="#artists">Artists</a><a href="#visit">Visit</a><a href="#shop">Shop</a><a href="#archive">Archive</a></div>
+
+<main id="top">
+<section class="wrap">
+  <div class="strip" data-m="kids" id="strip" aria-label="Exhibition logos"></div>
+  <div class="hero"><div class="biglogo" id="big" role="img" aria-label="Ona logo, drawn in the current exhibition's module"></div></div>
+  <div class="now" data-m="rise" id="now">
+    <div><p class="kick" id="kick">Now showing</p><h1 class="disp" id="ttl">Danfo Frequencies</h1></div>
+    <div class="meta"><b id="art">Dayo Oyesanya</b><span id="sub">Sound and light</span><span id="dat">19 Jun to 22 Aug 2027</span>
+      <a class="btn" href="#visit">Plan a visit</a></div>
+  </div>
+</section>
+
+<figure class="bleed" data-m="wipe" data-px style="margin:0"><img src="/sites/ona-gallery/img/ona-gallery-wall.jpg" alt="A white gallery wall with the Ona logo drawn in breeze block modules and the Breeze Block title in black vinyl" fetchpriority="high"><figcaption class="lab">Gallery 2, title wall for Breeze Block. The logo is cut in vinyl, module by module, and peeled off when the show closes.</figcaption></figure>
+<div class="mo-tick" aria-hidden="true"><div><span>Now showing</span><b></b><span>Danfo Frequencies</span><b></b><span>Dayo Oyesanya</span><b></b><span>19 Jun to 22 Aug 2027</span><b></b><span>Free entry, always</span><b></b><span>Tuesday to Sunday, 11:00 to 19:00</span><b></b><span>Victoria Island, Lagos</span><b></b><span>Ona Late every Friday till 22:00</span><b></b><span>Now showing</span><b></b><span>Danfo Frequencies</span><b></b><span>Dayo Oyesanya</span><b></b><span>19 Jun to 22 Aug 2027</span><b></b><span>Free entry, always</span><b></b><span>Tuesday to Sunday, 11:00 to 19:00</span><b></b><span>Victoria Island, Lagos</span><b></b><span>Ona Late every Friday till 22:00</span><b></b></div></div>
+
+
+<section class="wrap feature">
+  <p class="num disp" data-m="rise" aria-hidden="true">03<i></i></p>
+  <div><h2 class="disp" data-lines>Danfo Frequencies</h2>
+    <pNone data-m="rise" style="--i:1">Dayo Oyesanya rode the same danfo from Oshodi to Obalende for forty days with a recorder in his lap. Gallery 1 plays the route back as sound. Gallery 2 turns the bus's two black bands into light that sweeps the walls in time with the traffic.</p>
+    <pNone data-m="rise" style="--i:2">For this show the logo is drawn in danfo livery: two black bands per module, the stripe every Lagos minibus wears.</p>
+    <p class="lab" data-m="rise" style="--i:3">Exhibition 03. Dayo Oyesanya, born Ibadan 1991. Sound and light, 2026 to 2027. 2 rooms, 41 minutes. Artist and works are fictional.</p></div>
+</section>
+
+<section class="wrap room" aria-label="In the rooms">
+  <figure class="tall" data-m="wipe" style="--i:0;"><img src="/sites/ona-gallery/img/ona-gallery-vinyl.jpg" alt="A visitor walks through a tall white gallery past the Danfo Frequencies title wall" loading="lazy"><figcaption class="lab">Gallery 1, Danfo Frequencies. Title wall in the show's own logo.</figcaption></figure>
+  <div class="side">
+    <figure data-m="wipe" style="--i:1;"><img src="/sites/ona-gallery/img/gal-hall.jpg" alt="A long white corridor between the two galleries" loading="lazy" style="aspect-ratio:3/2"><figcaption class="lab">The corridor between Gallery 1 and Gallery 2, where the route's horns play loudest.</figcaption></figure>
+    <figure data-m="wipe" style="--i:2;"><img src="/sites/ona-gallery/img/ona-catalogue.jpg" alt="A hand turning the page of the Danfo Frequencies catalogue" loading="lazy" style="aspect-ratio:3/2"><figcaption class="lab">Catalogue 03. 64 pages, essay by the artist, every route bar printed at full size.</figcaption></figure>
+  </div>
+</section>
+<section class="wrap field" aria-label="Field recordings">
+  <h2 class="disp" data-lines>Forty days on one route</h2>
+  <p class="sub" data-m="rise">Dayo carried a recorder from Oshodi to Obalende and back, every weekday for eight weeks. These are the stops where the sound changed.</p>
+  <div class="fgrid">
+    <figure data-m="wipe" style="--i:0;"><img src="/sites/ona-gallery/img/lag-yellowcar.jpg" alt="Riders and a yellow danfo in Lagos traffic" loading="lazy" style="aspect-ratio:4/5"><figcaption class="lab">Oshodi, 7:10 a.m. Track 01, the conductor.</figcaption></figure>
+    <figure data-m="wipe" style="--i:1;"><img src="/sites/ona-gallery/img/lag-bw.jpg" alt="A Lagos street from above in black and white" loading="lazy" style="aspect-ratio:4/5"><figcaption class="lab">Ojuelegba, 8:02 a.m. Track 07, the bridge.</figcaption></figure>
+    <figure data-m="wipe" style="--i:2;"><img src="/sites/ona-gallery/img/lag-palm.jpg" alt="A quiet street with palm trees in late afternoon light" loading="lazy" style="aspect-ratio:4/5"><figcaption class="lab">Ikoyi, 5:45 p.m. Track 19, the quiet part.</figcaption></figure>
+  </div>
+</section>
+
+<section class="roll" id="artists"><div class="wrap">
+  <p class="lab">Artists shown at Ona, 2027</p>
+  <ul id="names" data-m="kids"></ul>
+  <small>All artists named here are fictional, invented for this concept.</small>
+</div></section>
+
+<section class="street" aria-label="Around Lagos"><div class="wrap">
+  <h2 class="disp" data-lines>The city gets the poster first</h2>
+  <p class="sub" data-m="rise">Every opening goes up on the street a week early: a board on the way into Victoria Island, the bus stops on the Ozumba Mbadiwe run, and a wall of wheatpaste near the market.</p>
+  <div class="sgrid">
+    <figure class="a" data-m="wipe" style="--i:0;"><img src="/sites/ona-gallery/img/ona-wildposting.jpg" alt="Ona exhibition posters pasted over an old poster wall" loading="lazy"><figcaption class="lab">Wheatpaste, all three shows of 2027.</figcaption></figure>
+    <figure class="b" data-m="wipe" style="--i:1;"><img src="/sites/ona-gallery/img/ona-billboard.jpg" alt="A city billboard: Every exhibition redraws our logo" loading="lazy" style="aspect-ratio:3/2;object-position:center 30%"><figcaption class="lab">Board, Ahmadu Bello Way. Every exhibition redraws our logo.</figcaption></figure>
+    <figure class="c" data-m="wipe" style="--i:2;"><img src="/sites/ona-gallery/img/ona-busstop.jpg" alt="A bus stop poster for Danfo Frequencies" loading="lazy"><figcaption class="lab">Bus stop, Ozumba Mbadiwe. Danfo Frequencies.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="wrap prog" id="programme">
+  <h2 class="disp" data-lines>Programme</h2>
+  <div class="ev" data-m="rise" style="--i:0"><span class="d">Thu 24 Jun, 18:00</span><span class="t">Opening night, Danfo Frequencies</span><span>Dayo plays the route live, both rooms.</span><span class="f">Free</span></div>
+  <div class="ev" data-m="rise" style="--i:1"><span class="d">Sat 10 Jul, 14:00</span><span class="t">Walk the route</span><span>A slow tour with the artist, Oshodi to Obalende, ending here.</span><span class="f">₦5,000</span></div>
+  <div class="ev" data-m="rise" style="--i:2"><span class="d">Every Friday</span><span class="t">Ona Late</span><span>Open till 22:00, a DJ in the corridor, the bar on the roof.</span><span class="f">Free</span></div>
+  <div class="ev" data-m="rise" style="--i:3"><span class="d">Wednesdays, term time</span><span class="t">School mornings</span><span>Draw your own module, then see it in the logo on the big screen.</span><span class="f">Free for schools</span></div>
+</section>
+
+<section class="wrap arch" id="archive">
+  <h2 class="disp" data-lines>Every exhibition redraws our logo</h2>
+  <p class="sub" data-m="rise">Each show gives us one module, taken from the work itself. Tap a show to draw the logo with it.</p>
+  <div id="rows" data-m="kids"></div>
+</section>
+
+<section class="name"><div class="wrap g">
+  <p class="word" data-m="rise" aria-label="ọnà"><span class="L">o<i class="below"></i></span>n<span class="L">a<i class="above"></i></span></p>
+  <div><h2 class="disp" data-lines style="font-size:clamp(36px,4.4vw,64px);margin:0 0 16px">Art, design, pattern</h2>
+  <p>Ọnà is the Yoruba word for art, design and decorative pattern, all at once. We spell it Ona in running text and keep the marks in our logo: the dot below the o is the one red module, and it never moves.</p>
+  <p class="lab">The gallery that takes the shape of its artists.</p></div>
+</div></section>
+
+<section class="friends"><div class="wrap g">
+  <h2 class="disp" data-lines>Friends of Ona</h2>
+  <div class="tiers" data-m="kids">
+    <div class="tier"><b>Friend</b><span class="p">₦25,000 a year</span><span>Catalogue discount, the first look at every show, a tote.</span></div>
+    <div class="tier"><b>Patron</b><span class="p">₦150,000 a year</span><span>Dinner with each artist, studio visits, your name on the wall in the house module.</span></div>
+    <div class="tier"><b>Student</b><span class="p">Free</span><span>Show a student ID. Ona Late on the list, every week.</span></div>
+  </div>
+</div></section>
+
+<section class="vs">
+  <div id="visit"><h2 class="disp" data-lines>Visit</h2>
+    <dl data-m="rise"><dt>Where</dt><dd>Victoria Island, Lagos</dd><dt>Open</dt><dd>Tuesday to Sunday, 11:00 to 19:00</dd><dt>Closed</dt><dd>Mondays and public holidays</dd><dt>Entry</dt><dd>Free, always</dd><dt>Access</dt><dd>Step-free entrance and lift to both floors</dd></dl>
+    <a class="btn" href="#visit">Plan a visit</a>
+    <figure class="fac" data-m="wipe" style="--i:0;margin:22px 0 0"><img src="/sites/ona-gallery/img/facade.jpg" alt="The gallery building with the Ona logo in black steel modules across a ribbed white facade" loading="lazy"><figcaption class="lab" style="padding-top:8px">The building on Victoria Island. Facade logo in 51 steel modules, one painted red. Rendered for this concept.</figcaption></figure></div>
+  <div id="shop"><h2 class="disp" data-lines>Shop</h2><div class="items" id="items" data-m="kids"></div></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="fl" id="foot" data-m="rise"></div>
+  <div class="cols"><span>Ona Gallery, Victoria Island, Lagos</span><span>Tuesday to Sunday, 11:00 to 19:00</span><span>Concept project by Daniekeys Studios</span></div><p class="credit" style="margin-top:18px">Street and room photography from Unsplash, with the identity added by the studio. Artists, works and events are fictional.</p></div></footer>
+<script>
+{
+const G={O:[".111.","1...1","1...1","1...1","1...1","1...1",".111."],N:["1...1","11..1","1.1.1","1..11","1...1","1...1","1...1"],A:[".111.","1...1","1...1","11111","1...1","1...1","1...1"]};
+const K='#0E0E0E',W='#fff',R='#E4261B';
+const MOD={
+ house:(x,y,u,f)=>`<rect x="${x}" y="${y}" width="${u+.3}" height="${u+.3}" fill="${f}"/>`,
+ eleko:(x,y,u,f,b)=>{const c=x+u/2,d=y+u/2;return [[.47,f],[.35,b],[.25,f],[.14,b],[.06,f]].map(([r,col])=>`<circle cx="${c}" cy="${d}" r="${u*r}" fill="${col}"/>`).join('')},
+ breeze:(x,y,u,f)=>{const g=u*.04,s=u-g,c=x+u/2,d=y+u/2,R2=s*.34;return `<path fill-rule="evenodd" fill="${f}" d="M${x+g/2},${y+g/2}h${s}v${s}h${-s}zM${c-R2},${d}a${R2},${R2} 0 1,0 ${2*R2},0a${R2},${R2} 0 1,0 ${-2*R2},0z"/>`},
+ danfo:(x,y,u,f)=>`<rect x="${x}" y="${y+u*.1}" width="${u+.3}" height="${u*.3}" fill="${f}"/><rect x="${x}" y="${y+u*.58}" width="${u+.3}" height="${u*.3}" fill="${f}"/>`
+};
+const SHOWS=[
+ {k:'eleko',no:'01',t:'Eleko',a:'Kemisola Adeyanju',s:'Indigo after Abeokuta',d:'16 Jan to 14 Mar 2027',m:'Okoto rings, from adire eleko',dark:false},
+ {k:'breeze',no:'02',t:'Breeze Block',a:'Group exhibition',s:'Lagos modern, 1960 to 1979',d:'2 Apr to 30 May 2027',m:'A square with a round hole',dark:true},
+ {k:'danfo',no:'03',t:'Danfo Frequencies',a:'Dayo Oyesanya',s:'Sound and light',d:'19 Jun to 22 Aug 2027',m:'Two black bands, the danfo livery',dark:false}
+];
+// rows: an array of 7 module names, one per row; lets the logo be part-way through a redraw
+function logo(rows,fg,bg,u=10,withBg=false){
+  let o='',cx=0;
+  ['O','N','A'].forEach((ch,li)=>{G[ch].forEach((row,r)=>{[...row].forEach((v,c)=>{if(v==='1'){const F=Array.isArray(fg)?fg[r]:fg,B=Array.isArray(bg)?bg[r]:bg;const f=(li===2&&r===3&&c===4)?R:F;o+=MOD[rows[r]](cx+c*u,r*u,u,f,B)}})});cx+=6*u});
+  const w=17*u,h=7*u;
+  let bgs='';if(withBg)for(let r=0;r<7;r++)bgs+=`<rect x="-2" y="${r*u-(r?0:2)}" width="${w+4}" height="${u+(r===6||!r?2:0)+.5}" fill="${Array.isArray(bg)?bg[r]:bg}"/>`;
+  return `<svg viewBox="${withBg?'-2 -2 '+(w+4)+' '+(h+4):'0 0 '+w+' '+h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${bgs}${o}</svg>`;
+}
+const all=k=>Array(7).fill(k);
+const $=id=>document.getElementById(id);
+$('mini').innerHTML=logo(all('house'),K,W,4);
+$('foot').innerHTML=logo(all('house'),W,K,10);
+// strip
+$('strip').innerHTML=[{k:'house',no:'',t:'House logo',d:'Between shows',dark:false},...SHOWS].map((s,i)=>`<button class="chip${s.dark?' dark':''}" data-i="${i}" aria-pressed="${i===3}">${logo(all(s.k),s.dark?W:K,s.dark?K:W,10)}<span><b>${s.no?s.no+' ':''}${s.t}</b><em style="font-style:normal">${s.d}</em></span></button>`).join('');
+// big logo with row-by-row redraw
+const big=$('big');let cur=all('danfo'),curFg=all(K),curBg=all(W),busy=false;
+function paint(){big.innerHTML=logo(cur,curFg,curBg,10,true)}
+paint();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function redraw(k,dark){
+  if(busy)return;busy=true;let r=0;
+  const step=()=>{cur[r]=k;curFg[r]=dark?W:K;curBg[r]=dark?K:W;paint();r++;if(r<7)setTimeout(step,reduce?0:40);else busy=false};
+  step();
+}
+function show(i){
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
+  if(i==0){redraw('house',false);$('kick').textContent='Between shows';$('ttl').textContent='Ona Gallery';$('art').textContent='Contemporary art from Lagos';$('sub').textContent='and the wider continent';$('dat').textContent='Exhibitions change every eight weeks';return}
+  const s=SHOWS[i-1];redraw(s.k,s.dark);
+  $('kick').textContent=i==3?'Now showing':(i<3?'Exhibition '+s.no:'');
+  $('ttl').textContent=s.t;$('art').textContent=s.a;$('sub').textContent=s.s;$('dat').textContent=s.d;
+}
+$('strip').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(+b.dataset.i)});
+// on arrival the sign repaints once: house logo to the current show
+let touched=false;
+if(!reduce){cur=all('house');paint();setTimeout(()=>redraw('danfo',false),document.documentElement.classList.contains('intro')?1700:900)}
+// roll call
+const NAMES=['Kemisola Adeyanju','Dayo Oyesanya','Ifeoma Nwachukwu','Tobi Akande','Halima Garba','Seun Abiodun','Chidera Obi','Yewande Coker'];
+$('names').innerHTML='<li class="end">Ona</li>'+NAMES.map(n=>`<li>${n}</li>`).join('')+'<li class="end">Gallery</li>';
+// archive rows
+$('rows').innerHTML=SHOWS.map((s,i)=>`<div class="row" data-i="${i+1}" tabindex="0" role="button" aria-label="Draw the logo with the ${s.t} module"><span class="small">${s.no}</span><span class="t">${s.t}</span><span class="a small">${s.a}<br>${s.d}</span><span class="d lab">${s.m}</span>${logo(all(s.k),K,W,10)}</div>`).join('')
+ +`<div class="row next"><span class="small">04</span><span class="t">Next show</span><span class="a small">Opens September 2027</span><span class="d lab">Drawn by the next artist</span>${logo(all('house'),'#bbb',W,10)}</div>`;
+$('rows').addEventListener('click',e=>{const r=e.target.closest('.row[data-i]');if(r){show(+r.dataset.i);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}});
+$('rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const r=e.target.closest('.row[data-i]');if(r){e.preventDefault();r.click()}}});
+// shop
+const ITEMS=[{t:'Catalogue 03, Danfo Frequencies',p:'₦28,000',img:'ona-catalogue.jpg'},{t:'Tote, breeze block',p:'₦9,500',img:'ona-tote.jpg'},{t:'Tee, house logo',p:'₦18,000',img:'ona-tee.jpg'},{t:'Poster, Danfo Frequencies',p:'₦12,000',img:'poster-03.jpg'}];
+$('items').innerHTML=ITEMS.map(it=>`<div class="item"><img src="/sites/ona-gallery/img/${it.img}" alt="${it.t}" loading="lazy"><b>${it.t}</b><span>${it.p}</span></div>`).join('');
+// menu sheet
+const sh=$('sheet');$('mb').onclick=()=>{sh.classList.add('on');$('mb').setAttribute('aria-expanded','true')};
+const close=()=>{sh.classList.remove('on');$('mb').setAttribute('aria-expanded','false')};$('mc').onclick=close;sh.addEventListener('click',e=>{if(e.target.tagName==='A')close()});
+}
+</script><script>
+{
+const H=document.documentElement,KEY='mo-'+location.pathname.split('/')[2];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const on=()=>H.classList.contains('mo');
+// split headings into masked lines (at <br>)
+const split=el=>{if(el.dataset.split)return;el.dataset.split=1;const parts=el.innerHTML.split(/<br\s*\/?>/i);el.innerHTML=parts.map((p,i)=>`<span class="ln"><span class="li" style="--i:${i}">${p}</span></span>`).join('')};
+document.querySelectorAll('[data-lines]').forEach(split);
+document.querySelectorAll('[data-m=kids]').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i%8)));
+// reveal when it scrolls into view
+const targets=document.querySelectorAll('[data-lines],[data-m]');
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:0.01});
+ targets.forEach(t=>io.observe(t));
+}else targets.forEach(t=>t.classList.add('in'));
+// header tucks away on the way down, comes back on the way up
+let ly=scrollY,tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY;if(on()){H.classList.toggle('mo-hd',y>ly&&y>320)}ly=y;tick=false})},{passive:true});
+// progress bar and switch
+const bar=document.createElement('div');bar.className='mo-bar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+const sw=document.createElement('button');sw.className='mo-sw';sw.type='button';
+const label=()=>{sw.innerHTML=`<i></i>Motion ${on()?'on':'off'}`;sw.setAttribute('aria-pressed',on())};
+sw.onclick=()=>{const now=!on();H.classList.toggle('mo',now);H.classList.toggle('mo-still',!now);H.classList.remove('mo-hd');try{localStorage.setItem(KEY,now?'1':'0')}catch(e){}label();window.dispatchEvent(new Event('mo-change'))};
+label();document.body.appendChild(sw);
+if(window.self!==window.top)sw.remove();
+}
+
+</script>
+<!-- Daniekeys Studios portfolio badge: links back to the case study on daniekeysstudios.com. -->
+<a id="dk-badge" href="/work/ona-gallery" aria-label="Made by Daniekeys Studios. Back to the case study" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:#111111;color:#F4F3EF;font:500 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.25)">
+<img src="/brand/daniekeys-studios-light.png" alt="" width="98" height="12" style="display:block;width:98px;height:12px">
+<span>Case study &#8594;</span>
+</a>
+<script>if (window.self !== window.top) document.getElementById("dk-badge").remove();</script>
+</body></html>
