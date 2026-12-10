@@ -1,6 +1,6 @@
-import { film, image, type Media } from "./media";
+import { film, image, local, localFilm, type Media } from "./media";
 
-export type Industry = "food" | "edu" | "mkt" | "creative" | "fin" | "estate";
+export type Industry = "food" | "edu" | "mkt" | "creative" | "fin" | "estate" | "arts";
 export type Service = "brand" | "web" | "motion" | "social";
 
 export const INDUSTRIES: { value: Industry; label: string; menu: string }[] = [
@@ -10,6 +10,7 @@ export const INDUSTRIES: { value: Industry; label: string; menu: string }[] = [
   { value: "creative", label: "Creative services", menu: "creative services" },
   { value: "fin", label: "Finance", menu: "finance" },
   { value: "estate", label: "Real estate", menu: "real estate" },
+  { value: "arts", label: "Arts and culture", menu: "arts and culture" },
 ];
 
 export const SERVICES: { value: Service; label: string; menu: string }[] = [
@@ -39,6 +40,62 @@ export type WorkItem = {
 const T = (name: string, alt: string) => image(name, alt);
 
 export const WORK: WorkItem[] = [
+  {
+    title: "Wuta",
+    blurb: "Suya by fire. A Lagos grill brand where every mark is burned in with a hot iron.",
+    media: localFilm("/media/wuta/launch.mp4", "/media/wuta/launch-poster.jpg", "Wuta launch film"),
+    thumb: "/media/wuta/launch-poster.jpg",
+    wide: true, industry: "food", service: "brand", concept: true, caseStudy: "wuta", year: 2026,
+  },
+  {
+    title: "Wuta, website",
+    blurb: "The fire leaves its mark. Menu, packaging, the grills and the shop, on char and ember.",
+    media: { kind: "image", src: "/sites/wuta/preview-desktop.jpg", alt: "Wuta website" },
+    thumb: "/sites/wuta/preview-desktop.jpg",
+    wide: true, industry: "food", service: "web", concept: true, caseStudy: "wuta", href: "/work/wuta/site", year: 2026,
+  },
+  {
+    title: "Wuta, out of home",
+    blurb: "Open till 2 a.m., lit up at the bus stop.",
+    media: local("/media/wuta/busshelter.jpg", "Wuta poster in a bus shelter at night"),
+    thumb: "/media/wuta/busshelter.jpg",
+    wide: false, industry: "food", service: "brand", concept: true, caseStudy: "wuta", year: 2026,
+  },
+  {
+    title: "Wuta, packaging",
+    blurb: "Burned, not printed. The bag leaves the grill with the iron on it.",
+    media: local("/media/wuta/bag.jpg", "Kraft bag burned with the Wuta wordmark"),
+    thumb: "/media/wuta/bag.jpg",
+    wide: false, industry: "food", service: "brand", concept: true, caseStudy: "wuta", year: 2026,
+  },
+  {
+    title: "Ona Gallery",
+    blurb: "A Lagos gallery whose logo is redrawn for every exhibition.",
+    media: localFilm("/media/ona-gallery/launch.mp4", "/media/ona-gallery/launch-poster.jpg", "Ona Gallery launch film"),
+    thumb: "/media/ona-gallery/launch-poster.jpg",
+    wide: true, industry: "arts", service: "brand", concept: true, caseStudy: "ona-gallery", year: 2026,
+  },
+  {
+    title: "Ona Gallery, website",
+    blurb: "The logo repaints row by row. Shows, programme, the street posters and the shop.",
+    media: { kind: "image", src: "/sites/ona-gallery/preview-desktop.jpg", alt: "Ona Gallery website" },
+    thumb: "/sites/ona-gallery/preview-desktop.jpg",
+    wide: true, industry: "arts", service: "web", concept: true, caseStudy: "ona-gallery", href: "/work/ona-gallery/site", year: 2026,
+  },
+  {
+    title: "Ona Gallery, street posters",
+    blurb: "The city gets the poster first.",
+    media: local("/media/ona-gallery/wildposting.jpg", "Ona exhibition posters pasted on a street wall"),
+    thumb: "/media/ona-gallery/wildposting.jpg",
+    wide: false, industry: "arts", service: "brand", concept: true, caseStudy: "ona-gallery", year: 2026,
+  },
+  {
+    title: "Ona Gallery, title wall",
+    blurb: "Each show's logo, cut in vinyl, module by module.",
+    media: local("/media/ona-gallery/gallery-vinyl.jpg", "Danfo Frequencies title wall in a white gallery"),
+    thumb: "/media/ona-gallery/gallery-vinyl.jpg",
+    wide: false, industry: "arts", service: "brand", concept: true, caseStudy: "ona-gallery", year: 2026,
+  },
   {
     title: "Tej's Bakes",
     blurb: "A warm, grown-up identity for a cake and pastry kitchen. Made for the moment.",

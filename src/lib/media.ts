@@ -35,3 +35,15 @@ export const film = (name: string, alt: string): Media => ({
   poster: img(`${name}-poster`),
   alt,
 });
+
+// Files served from the repo itself (public/media/<project>/), not Cloudinary.
+// Used for newer work so it ships with the site.
+export const local = (path: string, alt: string): Media => ({ kind: "image", src: path, alt });
+
+export const localFilm = (path: string, poster: string, alt: string): Media => ({
+  kind: "video",
+  src: path,
+  stream: "", // no adaptive stream, the MP4 plays as it is
+  poster,
+  alt,
+});
