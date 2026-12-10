@@ -383,7 +383,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Suya by fire. A grill brand for Lagos, with London next, where every mark is burned in with a hot iron. A studio concept, so the grills, prices and places are samples.",
     hero: localFilm("/media/wuta/launch.mp4", "/media/wuta/launch-poster.jpg", "Wuta launch film"),
     heroBg: "#17110D",
-    services: "Naming, brand identity, packaging, launch film, website",
+    services: "Naming, brand identity, packaging, launch film, reels, website",
     team: "Daniekeys Studios",
     brief:
       "Wuta is Hausa for fire. It is a late-night suya grill with three spots in Lagos and one planned for Peckham. We set the brief ourselves: a food brand that tastes of smoke before you open the wrap.",
@@ -408,6 +408,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       { type: "pair", media: [local("/media/wuta/billboard-dusk.jpg", "Billboard at dusk: The fire leaves its mark"), local("/media/wuta/busshelter.jpg", "Bus shelter poster at night: Open till 2 a.m.")], ratio: "3/4" },
       { type: "full", media: local("/media/wuta/posts.jpg", "Wuta launch posts"), ratio: "1400/760" },
       { type: "full", media: local("/media/wuta/tee.jpg", "The grill crew tee"), ratio: "4/5", narrow: true },
+      { type: "section", label: "The reels", text: "Three short reels, one per iron. Torch, coals, the grill, then the iron leaves its mark on a wrap, a box and a bag." },
+      {
+        type: "trio",
+        media: [
+          localFilm("/media/wuta/reel-1.mp4", "/media/wuta/reel-1-poster.jpg", "Wuta reel: the Bar W burned into a kraft wrap"),
+          localFilm("/media/wuta/reel-2.mp4", "/media/wuta/reel-2-poster.jpg", "Wuta reel: the onion ring iron on a takeaway box"),
+          localFilm("/media/wuta/reel-3.mp4", "/media/wuta/reel-3-poster.jpg", "Wuta reel: the pepper iron on a kraft bag"),
+        ],
+        ratio: "9/16",
+      },
       { type: "section", label: "The website", text: "Big condensed type on char and ember bands. The burned ticket on the hero, the menu in naira, the packaging, the boards, the grills and the shop." },
       { type: "site", slug: "wuta" },
     ],
