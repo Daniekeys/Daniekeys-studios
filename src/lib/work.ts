@@ -1,6 +1,6 @@
 import { film, image, local, localFilm, type Media } from "./media";
 
-export type Industry = "food" | "edu" | "mkt" | "creative" | "fin" | "estate" | "arts";
+export type Industry = "food" | "edu" | "mkt" | "creative" | "fin" | "estate" | "arts" | "travel";
 export type Service = "brand" | "web" | "motion" | "social";
 
 export const INDUSTRIES: { value: Industry; label: string; menu: string }[] = [
@@ -11,6 +11,7 @@ export const INDUSTRIES: { value: Industry; label: string; menu: string }[] = [
   { value: "fin", label: "Finance", menu: "finance" },
   { value: "estate", label: "Real estate", menu: "real estate" },
   { value: "arts", label: "Arts and culture", menu: "arts and culture" },
+  { value: "travel", label: "Hospitality and travel", menu: "hospitality and travel" },
 ];
 
 export const SERVICES: { value: Service; label: string; menu: string }[] = [
@@ -40,6 +41,34 @@ export type WorkItem = {
 const T = (name: string, alt: string) => image(name, alt);
 
 export const WORK: WorkItem[] = [
+  {
+    title: "Sahl House",
+    blurb: "A Doha hotel built around the hour the heat breaks. One drawn stroke for Arabic and Latin, six colours from dawn to night.",
+    media: local("/media/sahl-house/twin-billboards.jpg", "Two Sahl House billboards: the house at 05:10 and at 17:05"),
+    thumb: "/media/sahl-house/twin-billboards.jpg",
+    wide: true, industry: "travel", service: "brand", concept: true, caseStudy: "sahl-house", year: 2026,
+  },
+  {
+    title: "Sahl House website",
+    blurb: "A hotel site that takes the colour of the hour in Doha right now.",
+    media: { kind: "image", src: "/sites/sahl-house/preview-desktop.jpg", alt: "Sahl House website" },
+    thumb: "/sites/sahl-house/preview-desktop.jpg",
+    wide: true, industry: "travel", service: "web", concept: true, caseStudy: "sahl-house", href: "/work/sahl-house/site", year: 2026,
+  },
+  {
+    title: "Sahl House room key",
+    blurb: "Your key is the colour of the hour you checked in.",
+    media: local("/media/sahl-house/room-key.jpg", "A Night room key held in a hand"),
+    thumb: "/media/sahl-house/room-key.jpg",
+    wide: false, industry: "travel", service: "brand", concept: true, caseStudy: "sahl-house", year: 2026,
+  },
+  {
+    title: "Sahl House at night",
+    blurb: "Dinner from sunset. The launch poster at a Doha bus stop.",
+    media: local("/media/sahl-house/night-bus-stop.jpg", "Sahl House poster at a bus stop at night"),
+    thumb: "/media/sahl-house/night-bus-stop.jpg",
+    wide: false, industry: "travel", service: "brand", concept: true, caseStudy: "sahl-house", year: 2026,
+  },
   {
     title: "Wuta",
     blurb: "Suya by fire. A Lagos grill brand where every mark is burned in with a hot iron.",
