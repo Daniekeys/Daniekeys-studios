@@ -56,7 +56,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     hero: film("tejs-reel", "Tej's Bakes brand reel"),
     heroBg: "#3A1E1A",
     services: "Strategy, brand identity, website, social, brand reel",
-    team: "Daniel Ayeni, John",
+    team: "Daniel Ayeni",
     brief:
       "Tej's makes cakes for birthdays, weddings and every small win in between, plus pastries and small chops. The business had grown on word of mouth and needed a brand that felt as special as the cakes.",
     challenge:
@@ -93,8 +93,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { type: "site", slug: "tejs-bakes" },
     ],
     credits: [
-      { role: "Strategy and design", name: "Daniel Ayeni" },
-      { role: "Design and motion", name: "John" },
+      { role: "Strategy, design and motion", name: "Daniel Ayeni" },
       { role: "Made with", name: "Figma, Claude" },
     ],
     next: { title: "Afriment", href: "/work/afriment", media: image("afriment-wordmark", "Afriment wordmark") },
@@ -483,7 +482,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Food and drink",
     year: 2026,
     intro:
-      "Coffee, offered like kola. A Lagos roaster that borrows the welcome of breaking kola nut: offer, break, bless, share. A studio concept, so the prices, places and events are samples.",
+      "Coffee, offered like kola. A Lagos roaster that borrows the welcome of breaking kola nut: offer, bless, break, share. A studio concept, so the prices, places and events are samples.",
     hero: localFilm("/media/kola-roasters/launch.mp4", "/media/kola-roasters/launch-poster.jpg", "Kola Roasters product film"),
     heroBg: "#1F3B2D",
     services: "Brand identity, packaging illustration, cups and merch, product film, website",
@@ -493,11 +492,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge:
       "Specialty coffee looks the same everywhere: white bags, thin type, a map pin and a tasting wheel. None of it says where you are. A Lagos roaster needed a story that Lagos already knows.",
     approach:
-      "In much of Nigeria a guest is welcomed with kola nut. It is offered, broken, blessed and shared. We made coffee the same kind of welcome. Each bag carries a folk print of one of those steps, printed in two inks like a risograph, red first and green a touch off register. Young Serif for the voice, DM Mono for the facts.",
+      "In much of Nigeria a guest is welcomed with kola nut. It is offered, blessed, broken and shared. We made coffee the same kind of welcome. Each bag carries a folk print of one of those steps, printed in two inks like a risograph, red first and green a touch off register. Young Serif for the voice, DM Mono for the facts.",
     gallery: [
       { type: "full", media: local("/media/kola-roasters/bag-label.jpg", "A cotton paper Kola Roasters bag with its folk print"), ratio: "3/2" },
       { type: "line", text: "First, it is offered." },
-      { type: "section", label: "Two inks, four steps", text: "Offer, break, bless, share. One print per step, one step per bag, each printed red then green, slightly out of register on purpose." },
+      { type: "section", label: "Two inks, four steps", text: "Offer, bless, break, share. One print per step, one step per bag, each printed red then green, slightly out of register on purpose." },
       { type: "full", media: local("/media/kola-roasters/identity.jpg", "Kola Roasters identity: wordmark, mark, two inks and type"), ratio: "1400/1560", narrow: true },
       { type: "full", media: local("/media/kola-roasters/routes.jpg", "Kola Roasters logo routes"), ratio: "1400/800" },
       { type: "full", media: local("/media/kola-roasters/bags.jpg", "Three Kola Roasters bags with folk prints"), ratio: "1400/1000" },

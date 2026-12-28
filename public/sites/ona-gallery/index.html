@@ -372,6 +372,9 @@ const all=k=>Array(7).fill(k);
 const $=id=>document.getElementById(id);
 $('mini').innerHTML=logo(all('house'),K,W,4);
 $('foot').innerHTML=logo(all('house'),W,K,10);
+const lagosDay=new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'Africa/Lagos'}).format(new Date());
+const openEl=document.querySelector('.open');
+if(openEl)openEl.textContent=lagosDay==='Mon'?'Closed today':lagosDay==='Fri'?'Open today 11:00 to 22:00':'Open today 11:00 to 19:00';
 // strip
 $('strip').innerHTML=[{k:'house',no:'',t:'House logo',d:'Between shows',dark:false},...SHOWS].map((s,i)=>`<button class="chip${s.dark?' dark':''}" data-i="${i}" aria-pressed="${i===3}">${logo(all(s.k),s.dark?W:K,s.dark?K:W,10)}<span><b>${s.no?s.no+' ':''}${s.t}</b><em style="font-style:normal">${s.d}</em></span></button>`).join('');
 // big logo with row-by-row redraw

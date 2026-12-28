@@ -306,7 +306,7 @@ function intro() {
     .from('.hero .ch', { yPercent: 110, duration: .9, ease: 'power4.out', stagger: .035 }, '-=.35')
     .from('.hero .fade', { y: 30, opacity: 0, duration: .8, ease: 'power3.out', stagger: .12 }, '-=.6')
     .from('.chip', { scale: .6, opacity: 0, duration: .8, ease: 'back.out(1.6)', stagger: .15 }, '-=.7')
-    .from('.nav', { y: -40, opacity: 0, duration: .6 }, '-=.8');
+    .from('.nav .in', { y: -40, opacity: 0, duration: .6 }, '-=.8');
 }
 if (document.readyState === 'complete') intro(); else window.addEventListener('load', intro);
 if (hasG && typeof ScrollTrigger !== 'undefined' && !RM) {

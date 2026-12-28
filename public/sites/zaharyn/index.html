@@ -111,13 +111,14 @@ html[data-theme="night"] .hero .bg .night{opacity:1}
 /* door: pinned arch that grows */
 .door{position:relative;height:300vh}
 .door .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
-.door .win{position:relative;width:30vw;height:62vh;will-change:width,height}
+.door .win{position:relative;width:30vw;height:56vh;margin-top:20vh;will-change:width,height}
 .door .win video{transition:opacity 1s var(--ease)}
 .door .win .v2{opacity:0}
 .door .cap{position:absolute;inset:auto 0 0 0;padding:22vh 0 9vh;text-align:center;z-index:2;color:#F2ECE2;pointer-events:none;background:linear-gradient(180deg,rgba(19,35,58,0),rgba(19,35,58,.55));opacity:0}
 .door .cap h2{opacity:1!important}
 .door .cap h2{font-size:clamp(40px,6vw,96px);line-height:1;opacity:0}
-.door .lead{position:absolute;top:12vh;left:0;right:0;text-align:center}
+.door .cap em{color:#D9B47C}
+.door .lead{position:absolute;top:calc(76px + 2vh);left:0;right:0;text-align:center}
 .door .lead .label{color:var(--gold-text)}
 .door .lead h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,40px);margin-top:14px}
 
@@ -322,14 +323,14 @@ footer .legal a{color:#D9B47C}
     <p class="big" id="statement">A door that opens onto the Gulf. Rooms that fill with first light. A tower of sea-view residences in Lusail Marina, minutes from everything Doha loves, and quiet enough to feel like home.</p>
   </section>
 
-  <section class="door" id="residences" aria-label="A door to residency">
+  <section class="door" id="residences" aria-label="A door to home">
     <div class="stage">
       <div class="lead"><span class="label">02 · The residences</span><h3>Come in.</h3></div>
       <div class="win arch media" id="doorwin">
         <video class="v1" muted loop playsinline preload="none" poster="/sites/zaharyn/media/door.jpg" data-src="/sites/zaharyn/media/door.mp4"></video>
         <video class="v2" muted loop playsinline preload="none" poster="/sites/zaharyn/media/curtain.jpg" data-src="/sites/zaharyn/media/curtain.mp4"></video>
       </div>
-      <div class="cap"><h2 class="display" id="doorcap">A door to <em>residency.</em></h2></div>
+      <div class="cap"><h2 class="display" id="doorcap">A door to <em>home.</em></h2></div>
     </div>
   </section>
 
@@ -564,7 +565,7 @@ footer .legal a{color:#D9B47C}
 
   // The door: the arch grows until you are inside
   var door = gsap.timeline({ scrollTrigger: { trigger: '.door', start: 'top top', end: 'bottom bottom', scrub: 1 } });
-  door.to('#doorwin', { width: '124vw', height: '165vh', ease: 'power2.in', duration: 1 })
+  door.to('#doorwin', { width: '124vw', height: '165vh', marginTop: 0, ease: 'power2.in', duration: 1 })
       .to('.door .lead', { opacity: 0, y: -40, duration: .3 }, 0)
       .to('#doorwin .v2', { opacity: 1, duration: .25 }, .55)
       .to('.door .cap', { opacity: 1, duration: .25 }, .62);
