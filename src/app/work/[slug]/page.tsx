@@ -94,6 +94,18 @@ function Gallery({ blocks }: { blocks: Block[] }) {
                     <MediaBox key={m.src} media={m} ratio="780/1688" />
                   ))}
                 </div>
+              ) : b.type === "video" ? (
+                <div key={i} className="ph" style={{ aspectRatio: b.ratio ?? "16/9", background: "#2A0A18" }}>
+                  <video
+                    src={b.src}
+                    poster={b.poster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={b.alt}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
+                </div>
               ) : b.type === "site" && getSite(b.slug) ? (
                 <SitePreview key={i} site={getSite(b.slug)!} />
               ) : null
