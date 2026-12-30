@@ -17,6 +17,7 @@ export type Block =
   | { type: "screens"; media: Media[] }
   | { type: "line"; text: string }
   | { type: "section"; label: string; text: string }
+  | { type: "video"; src: string; poster: string; alt: string; ratio?: string }
   | { type: "site"; slug: string };
 
 export type CaseStudy = {
@@ -613,6 +614,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       { type: "full", media: local("/media/streep/wall-sign.jpg", "Red Streep sign on a brick wall with leaf shadows"), ratio: "3/2" },
       { type: "section", label: "Things to keep", text: "A tote with the wind-blown one on it, and a tee that is basically a compliment." },
       { type: "pair", media: [local("/media/streep/tote.jpg", "Cream tote with the striped Streep logo and a painted tulip"), local("/media/streep/tee.jpg", "White tee that says Nice flaw")], ratio: "1/1" },
+      { type: "section", label: "The film", text: "The brand film. Turn the sound on." },
+      { type: "video", src: "/media/streep/brand-film.mp4", poster: "/media/streep/brand-film-poster.jpg", ratio: "16/9", alt: "Streep brand film" },
       { type: "section", label: "The website", text: "Scroll through the whole story, light up an old painting with your mouse, then type your name and grow a striped tulip that is only yours." },
       { type: "site", slug: "streep" },
       { type: "pair", media: [local("/media/streep/site-field.jpg", "Streep website: opening field"), local("/media/streep/site-price.jpg", "Streep website: tulip price history")], ratio: "16/10" },
