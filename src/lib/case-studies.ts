@@ -30,6 +30,7 @@ export type CaseStudy = {
   heroBg: string;
   services: string;
   team: string;
+  why?: { label: string; text: string };
   brief: string;
   challenge: string;
   approach: string;
@@ -565,6 +566,68 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     credits: [{ role: "Studio", name: "Daniekeys Studios" }],
     next: { title: "Tej's Bakes", href: "/work/tejs-bakes", media: image("tejs-cover", "Tej's Bakes cover") },
+  },
+  {
+    slug: "streep",
+    title: "Streep",
+    kind: "Studio concept",
+    industry: "Flowers and gifts",
+    year: 2026,
+    intro:
+      "A Dutch flower brand for people who like the odd one, built on the striped tulips that once sent Holland mad. A studio concept, so the shop, the posters and the packaging are samples.",
+    hero: local("/media/streep/shopfront.jpg", "A red Amsterdam shopfront with the Streep sign and a yellow window poster that says Nice flaw"),
+    heroBg: "#2A0A18",
+    services: "Naming, brand identity, logo system, packaging, signage, launch campaign, motion, brand film, website",
+    team: "Daniekeys Studios",
+    why: {
+      label: "Why Streep",
+      text: "We wanted a story that starts with a fact people think they already know. Everybody knows Dutch tulips. Few people know that the most wanted ones, back in the 1630s, had wild red stripes because they were sick. A virus made them. That is a rare gift for a brand: the flaw was the beautiful part.",
+    },
+    brief:
+      "Build a flower brand from the Netherlands that nobody would mix up with another one. It has to work on a shop sign, on a sheet of wrapping paper and on a poster you pass on your bike. We set the brief ourselves.",
+    challenge:
+      "Flower brands tend to whisper. Soft pink, thin script, a neat bunch where every stem looks the same. Streep is about the one that came out different, so it had to look loud, a bit funny and proud of it, and still make you want the flower.",
+    approach:
+      "Streep is Dutch for stripe. In the 1600s growers said a plain tulip had broken when stripes suddenly showed up in it, so we broke the logo the same way. The letters stay fat and simple. The stripes grow in from the edges like flames on a petal, and they come out different every time. The flowers were painted almost four hundred years ago by Jacob Marrel, names included. We cut them out and gave each one a colour and a personality. The line says it all: nice flaw.",
+    gallery: [
+      { type: "full", media: local("/media/streep/wrapping-paper.jpg", "A hand holding a bouquet wrapped in paper with red Streep stripes"), ratio: "4/5", narrow: true },
+      { type: "line", text: "The flaw was the beautiful part." },
+      { type: "full", media: localFilm("/media/streep/motion-loop.mp4", "/media/streep/motion-loop-poster.jpg", "The Streep logo breaking into new stripes as one wavy stripe changes the colour"), ratio: "16/9" },
+      { type: "section", label: "The logo", text: "One fat, friendly word, broken from the inside. On the painted tulips no two petals match, so no two logos do either. When it gets small, the stripes drop out and the name stays sharp." },
+      { type: "full", media: local("/media/streep/identity.jpg", "Streep identity system: logo, mark, label, colour, type, stripe and pattern"), ratio: "1400/2370", narrow: true },
+      { type: "full", media: local("/media/streep/never-twice.jpg", "Twelve Streep logos in twelve colour pairs, each with different stripes"), ratio: "1600/1170" },
+      { type: "full", media: local("/media/streep/routes.jpg", "Three logo routes: the broken letters, chosen, then the tulip and the auction list, both rejected"), ratio: "1360/610" },
+      { type: "section", label: "The colours", text: "Butter is for the Boter man, the yellowest name on the painter's sheet. Flame is the stripe itself. Petal and Stem keep it a flower. They run flat and loud, edge to edge, so one old painted tulip can sit on top and look brand new. Bagel Fat One does the shouting. Familjen Grotesk does the explaining." },
+      { type: "section", label: "The four", text: "Butter Man, Nobleman, The Great Plumed One and With the Wind. Those are the names written on the 1600s sheet, put into English. Each has its own colour, its own temper and its own poster." },
+      { type: "full", media: local("/media/streep/the-four.jpg", "The four painted tulips, each on its own colour"), ratio: "1600/1000" },
+      { type: "full", media: local("/media/streep/posters.jpg", "Four posters: Leans a bit so do you, This flower is sick, Everyone else sent roses, Sorry no perfect ones"), ratio: "2520/1130" },
+      { type: "section", label: "At the counter", text: "The stripes do the wrapping. One pattern runs over paper, bags and boxes, and every tag tells you which flower you are taking home. The box says it plainly: handle with some care." },
+      { type: "pair", media: [local("/media/streep/flower-tags.jpg", "Three flower tags: Boter man, Joncker and Voorwint"), local("/media/streep/carrier-bag.jpg", "Pink carrier bag covered in red stripes")], ratio: "4/5" },
+      { type: "pair", media: [local("/media/streep/flower-box.jpg", "Cardboard flower box with striped lid and the words Handle with some care"), local("/media/streep/card.jpg", "Red Streep card held in a hand")], ratio: "4/3" },
+      { type: "full", media: local("/media/streep/shop-wall.jpg", "Six framed Streep prints above a yellow Streep bag"), ratio: "2000/2991", narrow: true },
+      { type: "section", label: "On the street", text: "No offers and no hearts. Just one flower and one line, big enough to read from a bike." },
+      { type: "full", media: local("/media/streep/billboard.jpg", "Billboard in a yellow frame: This flower is sick"), ratio: "3/2" },
+      { type: "pair", media: [local("/media/streep/street-poster.jpg", "Street poster: Leans a bit. So do you."), local("/media/streep/poster-held.jpg", "Someone holding a red poster: Sorry, no perfect ones")], ratio: "4/3" },
+      { type: "pair", media: [local("/media/streep/night-poster.jpg", "Poster lit up at night: Everyone else sent roses"), local("/media/streep/courier-bag.jpg", "Yellow Streep courier bag next to a bike")], ratio: "4/5" },
+      { type: "full", media: local("/media/streep/van.jpg", "Butter yellow Streep van in front of a red brick building"), ratio: "2000/1180" },
+      { type: "full", media: local("/media/streep/wall-sign.jpg", "Red Streep sign on a brick wall with leaf shadows"), ratio: "3/2" },
+      { type: "section", label: "Things to keep", text: "A tote with the wind-blown one on it, and a tee that is basically a compliment." },
+      { type: "pair", media: [local("/media/streep/tote.jpg", "Cream tote with the striped Streep logo and a painted tulip"), local("/media/streep/tee.jpg", "White tee that says Nice flaw")], ratio: "1/1" },
+      { type: "section", label: "The website", text: "Scroll through the whole story, light up an old painting with your mouse, then type your name and grow a striped tulip that is only yours." },
+      { type: "site", slug: "streep" },
+      { type: "pair", media: [local("/media/streep/site-field.jpg", "Streep website: opening field"), local("/media/streep/site-price.jpg", "Streep website: tulip price history")], ratio: "16/10" },
+      { type: "pair", media: [local("/media/streep/site-painting.jpg", "Streep website: interactive painting"), local("/media/streep/site-flaw.jpg", "Streep website: nice flaw section")], ratio: "16/10" },
+      { type: "pair", media: [local("/media/streep/site-roses.jpg", "Streep website: plastic roses section"), local("/media/streep/site-four.jpg", "Streep website: the four tulips")], ratio: "16/10" },
+      { type: "pair", media: [local("/media/streep/site-amsterdam.jpg", "Streep website: Amsterdam section"), local("/media/streep/site-grow.jpg", "Streep website: grow your own striped tulip")], ratio: "16/10" },
+    ],
+    credits: [
+      { role: "Brand, campaign, film and website", name: "Daniekeys Studios" },
+      { role: "Made with", name: "Claude" },
+      { role: "Tulips", name: "Four Tulips, Jacob Marrel, about 1635 to 1645, The Met, public domain" },
+      { role: "Street and product photography", name: "Pexels, with the brand added by the studio" },
+      { role: "Typefaces", name: "Bagel Fat One and Familjen Grotesk, SIL Open Font License" },
+    ],
+    next: { title: "Sahl House", href: "/work/sahl-house", media: local("/media/sahl-house/twin-billboards.jpg", "Two Sahl House billboards") },
   },
 ];
 

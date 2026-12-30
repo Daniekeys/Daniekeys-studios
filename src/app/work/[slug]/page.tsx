@@ -158,6 +158,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             </div>
           </div>
           <div>
+            {cs.why && <Section label={cs.why.label} text={cs.why.text} />}
             <Section label="Brief" text={cs.brief} />
             <Section label="Challenge" text={cs.challenge} />
             <Section label="Approach" text={cs.approach} />

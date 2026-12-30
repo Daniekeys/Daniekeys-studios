@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streep, nice flaw</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Streep, flowers for people who like the odd one. A studio concept by Daniekeys Studios.">
+<meta name="claude:search" content="A long, animated homepage for Streep, a Dutch concept flower brand built on striped tulips. People scroll through real photos and clips, old paintings, a story told by moving stripes, and a tool that grows a tulip from a name. Loud yellow, red, pink and green. A scroll storytelling landing page, brand website.">
+<style>
+@font-face{font-family:Bagel;src:url(/sites/streep/a/bagel-fat-one-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Fam;src:url(/sites/streep/a/familjen-grotesk-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Fam;src:url(/sites/streep/a/familjen-grotesk-latin-600-normal.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Fam;src:url(/sites/streep/a/familjen-grotesk-latin-700-normal.woff2);font-weight:700;font-display:swap}
+:root{--butter:#F6CB3C;--flame:#B3173F;--petal:#F3A9B4;--stem:#2F5D43;--vellum:#F7EFE2;--night:#2A0A18;--pad:clamp(20px,4.4vw,72px);--leaf:30px 30px 30px 5px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--butter);color:var(--night);font:400 19px/1.45 Fam,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3{font-family:Bagel,system-ui,sans-serif;font-weight:400;line-height:.92;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(46px,8.4vw,150px)}h3{font-size:clamp(30px,3.4vw,54px)}
+p{margin:0;text-wrap:pretty}img,video{display:block;max-width:100%}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section{position:relative}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:0;border-radius:var(--leaf);background:var(--night);color:var(--butter);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .25s}
+.btn:hover{transform:rotate(-2deg) scale(1.05)}
+.lead{font-size:clamp(20px,1.9vw,30px);line-height:1.32;font-weight:600}
+.pin{height:100vh;height:100svh;overflow:hidden;position:relative}
+.w{display:inline-block;overflow:clip;overflow-clip-margin:.18em;vertical-align:top}.w>i{display:inline-block;font-style:normal}
+/* fixed bits */
+.bar{position:fixed;z-index:50;left:0;top:0;width:8px;height:100%;background:var(--flame);transform-origin:0 0;transform:scaleY(0);clip-path:polygon(0 0,100% 0,60% 30%,100% 62%,40% 100%,0 100%)}
+.nav{position:fixed;z-index:60;top:16px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;pointer-events:none;transition:transform .4s}
+.nav.up{transform:translateY(-90px)}
+.nav>*{pointer-events:auto;background:var(--vellum);color:var(--night);border-radius:var(--leaf);display:flex;align-items:center;min-height:52px;padding:0 22px}
+.nav svg{width:104px;display:block}.nav nav{gap:26px;font-weight:700;font-size:17px}.nav nav a{text-decoration:none;padding:12px 0}.nav nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.mot{position:fixed;z-index:60;right:16px;bottom:16px;min-height:44px;padding:0 18px;border:0;border-radius:var(--leaf);background:var(--night);color:var(--vellum);font-size:15px;font-weight:700;cursor:pointer}
+/* hero */
+.hero{background:var(--butter)}
+.hero h1{position:absolute;z-index:2;left:var(--pad);top:max(96px,13vh);font-size:min(15.4vw,31vh)}
+.hero .win{position:absolute;inset:0;z-index:1;clip-path:url(#wA)}
+.hero .win::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a0a1800 40%,#2a0a18b0)}
+.hero .tul{position:absolute;z-index:3;right:-2vw;bottom:-7vh;height:86vh;transform-origin:35% 100%}
+.hero .intro{position:absolute;z-index:4;left:var(--pad);bottom:7vh;width:min(440px,88vw);display:grid;gap:22px;justify-items:start}
+.hero .real{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:9vh;color:var(--vellum)}
+.hero .real h2{max-width:9em}
+/* names strip */
+.strip{background:var(--flame);color:var(--vellum);overflow:hidden;padding:26px 0;white-space:nowrap}
+.strip div{display:inline-flex;align-items:center;gap:38px;padding-right:38px;font:400 clamp(34px,4.6vw,76px)/1 Bagel;animation:go 40s linear infinite}
+.strip div>*{flex:none}.strip img{width:1.5em;height:1.05em;object-fit:cover;border-radius:var(--leaf)}
+@keyframes go{to{transform:translateX(-100%)}}
+/* price */
+.price{background:var(--night);color:var(--vellum)}
+.price .pin{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:var(--pad);padding:92px var(--pad) 44px;align-items:stretch}
+.price .l{display:flex;flex-direction:column;gap:2.4vh;min-height:0}
+.count{font:400 min(17vw,30vh)/.84 Bagel;color:var(--butter);font-variant-numeric:tabular-nums}
+.price canvas{flex:1;width:100%;min-height:0}
+.price .r{position:relative;overflow:hidden}.price .r p{position:absolute;left:24px;bottom:24px;right:24px;font:400 clamp(30px,3.4vw,56px)/.95 Bagel;color:var(--vellum)}
+.src{font-size:15px}
+/* torch */
+.torch{background:#0b0406;color:var(--vellum);cursor:none}
+.torch .dim{filter:brightness(.13) saturate(.6)}
+.torch .lit{-webkit-mask:radial-gradient(circle var(--r,190px) at var(--x,62%) var(--y,42%),#000 45%,#0000);mask:radial-gradient(circle var(--r,190px) at var(--x,62%) var(--y,42%),#000 45%,#0000)}
+.torch .fill{object-position:50% 34%}
+.torch .t{position:absolute;left:var(--pad);bottom:8vh;max-width:min(8.5em*4,92vw);pointer-events:none}.torch .t p{margin-top:20px;max-width:26em}
+/* break */
+.brk{background:var(--night);color:var(--vellum)}
+.brk .b{clip-path:url(#wB)}
+.brk .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a0a1800 35%,#2a0a18c0)}
+.brk h2{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:9vh;max-width:9.5em}
+/* virus */
+.virus{background:#0b0406;color:var(--vellum)}
+.virus .pin{display:grid;place-items:center;text-align:center;padding:var(--pad)}
+.virus .pin>*{grid-area:1/1}.virus .q{font-size:clamp(24px,3vw,44px);font-weight:600;max-width:20em}
+.virus .flaw{font-size:min(14.5vw,27vh);color:var(--night);position:relative;z-index:2}
+.virus .sun{position:absolute;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax;border-radius:50%;background:var(--butter)}
+/* plastic */
+.same{background:var(--vellum);padding:150px var(--pad) 130px}
+.same .g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:64px}
+.same .c{aspect-ratio:3/4;perspective:900px;padding:0;border:0;background:none;cursor:pointer}
+.same .c span{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.same .c.on span{transform:rotateY(180deg)}
+.same .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}.same .c img+img{transform:rotateY(180deg)}
+.same .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 60px;align-items:flex-end}.same .top p{max-width:17em}
+/* odd one */
+.odd{color:var(--vellum);background:var(--stem)}.odd .fill{height:116%;object-position:42% 40%}
+.odd .t{position:absolute;z-index:2;right:var(--pad);bottom:9vh;text-align:right;max-width:8em}
+.odd .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#2a0a1800 40%,#2a0a1899)}
+/* four */
+.four{background:var(--night);overflow:clip}
+.track{display:flex;height:100vh;height:100svh;width:max-content}
+.pan{position:relative;width:100vw;height:100%;overflow:hidden;flex:none}
+.pan h3{position:absolute;z-index:3;left:var(--pad);top:max(92px,12vh);font-size:min(13vw,25vh);line-height:.86}
+.pan .tl{position:absolute;z-index:4;bottom:-6vh;height:80vh;max-width:none}
+.pan .x{position:absolute;z-index:5;left:var(--pad);bottom:8vh;width:min(330px,80vw)}.pan .x b{display:block;font-size:26px;margin-bottom:10px}
+.pan .ph{position:absolute;z-index:2;overflow:hidden}.pan .ph>*{width:118%;max-width:none;height:100%;object-fit:cover}
+.p1{right:5vw;top:39vh;width:29vw;height:53vh}.p2{right:28vw;bottom:4vh;width:13vw;height:24vh;z-index:5!important}
+/* people */
+.ppl{background:var(--petal);padding:160px var(--pad) 120px}
+.ppl h2{max-width:8.5em}
+.ppl .m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px;margin-top:80px}
+.ppl figure{margin:0;overflow:hidden;position:relative}.ppl figure>*{width:100%;height:116%;object-fit:cover;transition:scale .8s}.ppl figure:hover>*{scale:1.06}
+/* steps */
+.steps{background:var(--vellum)}
+.card{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);overflow:hidden}
+.card>div{padding:110px var(--pad) 8vh;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.card .im{position:relative;overflow:hidden;padding:0}.card p{max-width:20em}
+.card h2{font-size:clamp(54px,8.6vw,156px)}
+/* compare */
+.cmp{background:var(--night);color:var(--vellum);padding:150px var(--pad)}
+.cmp .top{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:flex-end;margin-bottom:56px}.cmp .top p{max-width:20em}
+.sl{position:relative;aspect-ratio:16/10;max-height:86vh;width:100%;overflow:hidden;--p:50%;touch-action:pan-y}
+.sl .now{clip-path:inset(0 0 0 calc(var(--p) - 21%))}
+.sl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.sl i{position:absolute;top:0;bottom:0;left:var(--p);width:26px;margin-left:-13px;background:var(--flame);pointer-events:none;clip-path:polygon(30% 0,70% 0,100% 22%,62% 50%,96% 76%,66% 100%,28% 100%,0 74%,38% 48%,6% 20%)}
+.sl b{position:absolute;bottom:22px;padding:8px 18px;background:var(--vellum);color:var(--night);border-radius:var(--leaf);pointer-events:none}
+.sl:focus-within{outline:3px solid var(--butter);outline-offset:4px}
+/* city */
+.city{color:var(--vellum);background:var(--night)}.city .pin::after{content:"";position:absolute;inset:0;background:#2a0a184d}
+.city svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}.city h2{position:absolute;z-index:3;left:var(--pad);bottom:9vh;max-width:8em}
+/* grow */
+.grow{background:var(--fb,#F6CB3C);color:var(--fi,#2A0A18);transition:background .6s,color .6s;overflow:hidden}
+.grow .a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100vh;padding:130px var(--pad) 0;gap:40px}
+.grow .f{display:flex;flex-direction:column;gap:30px;padding-bottom:70px}
+.grow input{width:100%;padding:0 0 6px;background:none;border:0;border-bottom:6px solid;border-radius:0;font:400 calc(clamp(60px,10.5vw,180px)*var(--k,1))/1.05 Bagel;outline:0}.grow input:focus{border-bottom-width:12px;padding-bottom:0}
+.grow .big{align-self:end;height:min(92vh,960px);display:flex;justify-content:center}.grow .big svg{height:100%;overflow:visible;max-width:none}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-weight:600;font-size:17px;line-height:1.3}.facts b{display:block;font:400 60px/1 Bagel;margin-bottom:6px}
+.grow .go{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}.grow .btn{background:var(--fi,#2A0A18);color:var(--fb,#F6CB3C)}
+.garden{position:relative;height:clamp(270px,34vw,470px);background:var(--stem);display:flex;align-items:flex-end;justify-content:center;gap:1vw;padding:0 var(--pad);overflow:hidden}
+.garden div{flex:0 1 150px;text-align:center;color:var(--vellum);font-weight:700;font-size:17px}.garden svg{width:100%;height:auto;display:block;overflow:visible}
+/* film */
+.film{background:var(--petal);color:var(--night);padding:150px var(--pad)}.film .v{position:relative;margin-top:56px;overflow:hidden}.film video{width:100%;aspect-ratio:16/9;background:#000}
+.film button{position:absolute;inset:0;margin:auto;width:150px;height:150px;border:0;border-radius:75px 75px 75px 12px;background:var(--flame);color:var(--vellum);font:400 30px Bagel;cursor:pointer;transition:transform .3s}.film button:hover{transform:rotate(-8deg) scale(1.1)}
+/* faq */
+.faq{background:var(--vellum);padding:150px var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:60px}
+.faq details{border-bottom:3px solid var(--night)}.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:26px 0;font:400 clamp(25px,2.4vw,38px)/1.05 Bagel}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:36px;background:var(--flame);clip-path:polygon(50% 0,100% 30%,64% 60%,80% 100%,20% 100%,0 55%,40% 28%);transition:transform .4s}.faq details[open] summary::after{transform:rotate(180deg) scale(1.5)}
+.faq details p{padding:0 0 30px;max-width:34em}
+/* end */
+.end{background:var(--butter)}.end .pin{display:grid;place-items:center}
+.end .lv{position:relative;width:90vw;aspect-ratio:3179/1000}.end .lv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:url(#wL)}
+.end p{position:absolute;bottom:10vh;left:0;right:0;text-align:center}
+footer{background:var(--flame);color:var(--vellum);padding:110px var(--pad) 90px;overflow:hidden}
+footer .lg{width:100%;display:block}.ft,.fb{fill:var(--butter)}
+footer .z{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 60px;margin-top:60px}footer .z div:last-child{font-size:16px;line-height:1.7}footer .n{font:400 clamp(48px,6vw,96px)/1 Bagel}
+@media(max-width:820px){
+body{font-size:18px}.nav nav a:not(:last-child){display:none}.nav svg{width:88px}
+.hero h1{font-size:23vw;top:92px}.hero .tul{height:64vh;right:-24vw}.hero .intro{width:auto;right:var(--pad);bottom:78px}.hero .intro p{display:none}
+.price .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 30vh;gap:18px;padding-bottom:20px}.count{font-size:25vw}
+.torch{cursor:auto}
+.same{padding-block:100px}.same .g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.same .c:nth-child(n+13){display:none}
+.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory}.pan{width:88vw;scroll-snap-align:start}.pan h3{font-size:20vw}.pan .tl{left:auto!important;right:-14vw!important;height:62vh}.p1{right:0;top:33vh;width:52vw;height:34vh}.p2{display:none}.pan .x{width:58vw;bottom:78px}.pan .x p{font-size:16px;line-height:1.35}
+.ppl{padding-block:100px}.odd .t{bottom:14vh}.price .r img{object-position:50% 12%}.ppl .m{grid-auto-flow:dense;gap:12px;margin-top:44px}.ppl figure{grid-column:span 6!important;margin-top:0!important}.ppl figure.wide{grid-column:span 12!important}
+.card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.card>div:first-child{padding:88px var(--pad) 26px}.card h2{font-size:19vw}
+.cmp,.film,.faq{padding-block:100px}.sl{aspect-ratio:4/5}
+.grow .a{grid-template-columns:minmax(0,1fr);padding-top:100px}.grow .f{padding-bottom:0}.grow .big{height:70vh}.facts{gap:14px;font-size:15px}.garden div:nth-child(n+6){display:none}.garden div{font-size:14px}
+.faq{grid-template-columns:minmax(0,1fr);gap:30px}.film button{width:104px;height:104px;font-size:22px}
+}
+.still .strip div{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.strip div{animation:none}.same .c span,.btn,.grow{transition:none}.hero .real{display:none}.brk .b{clip-path:inset(0 0 0 50%)}.brk .h1{bottom:30vh}.virus .pin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}.virus .q{position:relative;z-index:2;color:var(--night);font-size:22px}.virus .flaw{font-size:min(11vw,20vh)}}
+.mot[hidden]{display:none}
+/* room for the studio badge, bottom left */
+.hero .intro{bottom:92px!important}@media(min-width:821px){.price .pin{padding-bottom:70px}.pan .x{bottom:max(9vh,76px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="wA" clipPathUnits="objectBoundingBox"><path id="wAp" d="M.62 -.02C.56 .25 .68 .5 .6 1.02L.8 1.02C.86 .6 .74 .34 .83 -.02Z"/></clipPath>
+<clipPath id="wB" clipPathUnits="objectBoundingBox"><path data-c="0.0556" d="M0.0349 -.02C-0.0331 .3 0.0476 .65 -0.0133 1.02L0.1244 1.02C0.1854 .7 0.0083 .32 0.0762 -.02Z"/><path data-c="0.1667" d="M0.0978 -.02C0.1753 .3 0.0703 .65 0.1460 1.02L0.1873 1.02C0.1116 .7 0.3131 .32 0.2356 -.02Z"/><path data-c="0.2778" d="M0.2089 -.02C0.1345 .3 0.3292 .65 0.2571 1.02L0.2984 1.02C0.3706 .7 0.2722 .32 0.3467 -.02Z"/><path data-c="0.3889" d="M0.3682 -.02C0.4032 .3 0.2925 .65 0.3200 1.02L0.4578 1.02C0.4303 .7 0.4445 .32 0.4096 -.02Z"/><path data-c="0.5000" d="M0.4311 -.02C0.3454 .3 0.5530 .65 0.4793 1.02L0.5207 1.02C0.5944 .7 0.4831 .32 0.5689 -.02Z"/><path data-c="0.6111" d="M0.5422 -.02C0.6256 .3 0.5366 .65 0.5904 1.02L0.6318 1.02C0.5780 .7 0.7634 .32 0.6800 -.02Z"/><path data-c="0.7222" d="M0.7016 -.02C0.6422 .3 0.6948 .65 0.6533 1.02L0.7911 1.02C0.8326 .7 0.6835 .32 0.7429 -.02Z"/><path data-c="0.8333" d="M0.7644 -.02C0.8280 .3 0.7600 .65 0.8127 1.02L0.8540 1.02C0.8013 .7 0.9658 .32 0.9022 -.02Z"/><path data-c="0.9444" d="M0.8756 -.02C0.8415 .3 0.9472 .65 0.9238 1.02L0.9651 1.02C0.9885 .7 0.9793 .32 1.0133 -.02Z"/></clipPath>
+<clipPath id="wL" clipPathUnits="objectBoundingBox"><path transform="scale(.00031456 .001) translate(0 -60)" d="M279 813Q210 813 152 800Q93 786 58 756Q23 727 23 678Q23 635 49 607Q75 579 118 579Q145 579 172 588Q200 596 231 604Q262 612 298 612Q330 612 341 608Q352 605 352 595Q352 583 338 579Q325 575 293 569L221 555Q176 546 134 532Q91 517 64 488Q36 459 36 409Q36 341 96 303Q157 265 272 265Q338 265 390 278Q443 291 474 316Q505 342 505 380Q506 421 483 446Q460 471 425 471Q400 471 374 464Q349 458 320 450Q290 443 252 442Q225 440 208 445Q191 450 191 461Q191 473 211 478Q231 482 271 489L342 502Q407 513 446 530Q484 546 501 575Q518 604 518 655Q518 708 488 744Q457 779 403 796Q349 813 279 813ZM857 803Q804 803 762 779Q719 755 695 710Q671 666 671 606V430L634 435Q604 439 581 414Q558 389 558 351Q558 313 581 288Q604 264 634 268L671 273L670 205Q669 165 693 142Q717 118 763 118Q809 118 834 142Q859 165 857 205L855 273L908 266Q962 258 990 286Q1018 313 1018 351Q1018 389 990 416Q963 444 911 437L855 430V579Q855 592 864 602Q873 613 886 609Q901 605 918 592Q934 579 960 579Q999 579 1020 607Q1041 635 1041 676Q1041 708 1018 738Q996 767 955 785Q914 803 857 803ZM1185 800Q1138 800 1112 773Q1086 746 1086 705V377Q1086 334 1112 306Q1138 277 1185 277Q1232 277 1257 306Q1282 334 1282 375V396H1301Q1305 343 1341 309Q1377 275 1426 275Q1475 275 1504 305Q1532 335 1532 385Q1532 432 1505 463Q1478 494 1436 494Q1401 494 1378 478Q1354 461 1343 439Q1311 435 1296 446Q1282 456 1282 487V705Q1282 746 1257 773Q1232 800 1185 800ZM1564 540Q1564 461 1596 401Q1627 341 1686 307Q1744 273 1825 273Q1888 273 1938 296Q1989 319 2018 358Q2047 396 2047 442Q2047 490 2019 510Q1991 530 1936 530H1726Q1726 556 1746 573Q1767 590 1816 590Q1841 590 1862 585Q1884 580 1906 576Q1929 571 1957 571Q1997 571 2023 600Q2049 628 2049 678Q2049 737 1988 770Q1928 803 1830 803Q1761 803 1700 776Q1640 749 1602 690Q1564 632 1564 540ZM1888 497Q1903 497 1898 483Q1894 469 1874 454Q1854 439 1816 439Q1772 439 1750 458Q1729 477 1729 497ZM2090 540Q2090 461 2122 401Q2153 341 2212 307Q2270 273 2351 273Q2414 273 2464 296Q2515 319 2544 358Q2573 396 2573 442Q2573 490 2545 510Q2517 530 2462 530H2252Q2252 556 2272 573Q2293 590 2342 590Q2367 590 2388 585Q2410 580 2432 576Q2455 571 2483 571Q2523 571 2549 600Q2575 628 2575 678Q2575 737 2514 770Q2454 803 2356 803Q2287 803 2226 776Q2166 749 2128 690Q2090 632 2090 540ZM2414 497Q2429 497 2424 483Q2420 469 2400 454Q2380 439 2342 439Q2298 439 2276 458Q2255 477 2255 497ZM2974 800Q2919 800 2882 766Q2846 732 2836 678H2818V908Q2818 949 2795 978Q2772 1006 2725 1006Q2680 1006 2656 978Q2631 949 2631 906V532Q2631 482 2628 448Q2624 413 2621 385Q2617 343 2638 314Q2659 284 2706 278Q2767 270 2792 300Q2818 329 2818 391V439L2822 440Q2827 401 2846 364Q2864 326 2898 302Q2932 277 2984 277Q3071 277 3114 346Q3156 416 3156 532Q3156 800 2974 800ZM2814 530Q2814 546 2818 555Q2824 574 2844 582Q2863 591 2902 591Q2952 591 2970 576Q2989 561 2989 530Q2989 498 2971 484Q2953 469 2903 469Q2863 469 2844 478Q2824 486 2818 505Q2814 514 2814 530Z"/></clipPath>
+</defs></svg>
+<div class="bar" aria-hidden="true"></div>
+<header class="nav"><a href="#top" aria-label="Streep, top of page"><svg viewBox="0 60 3179 1000" aria-hidden="true"><path fill="currentColor" d="M279 813Q210 813 152 800Q93 786 58 756Q23 727 23 678Q23 635 49 607Q75 579 118 579Q145 579 172 588Q200 596 231 604Q262 612 298 612Q330 612 341 608Q352 605 352 595Q352 583 338 579Q325 575 293 569L221 555Q176 546 134 532Q91 517 64 488Q36 459 36 409Q36 341 96 303Q157 265 272 265Q338 265 390 278Q443 291 474 316Q505 342 505 380Q506 421 483 446Q460 471 425 471Q400 471 374 464Q349 458 320 450Q290 443 252 442Q225 440 208 445Q191 450 191 461Q191 473 211 478Q231 482 271 489L342 502Q407 513 446 530Q484 546 501 575Q518 604 518 655Q518 708 488 744Q457 779 403 796Q349 813 279 813ZM857 803Q804 803 762 779Q719 755 695 710Q671 666 671 606V430L634 435Q604 439 581 414Q558 389 558 351Q558 313 581 288Q604 264 634 268L671 273L670 205Q669 165 693 142Q717 118 763 118Q809 118 834 142Q859 165 857 205L855 273L908 266Q962 258 990 286Q1018 313 1018 351Q1018 389 990 416Q963 444 911 437L855 430V579Q855 592 864 602Q873 613 886 609Q901 605 918 592Q934 579 960 579Q999 579 1020 607Q1041 635 1041 676Q1041 708 1018 738Q996 767 955 785Q914 803 857 803ZM1185 800Q1138 800 1112 773Q1086 746 1086 705V377Q1086 334 1112 306Q1138 277 1185 277Q1232 277 1257 306Q1282 334 1282 375V396H1301Q1305 343 1341 309Q1377 275 1426 275Q1475 275 1504 305Q1532 335 1532 385Q1532 432 1505 463Q1478 494 1436 494Q1401 494 1378 478Q1354 461 1343 439Q1311 435 1296 446Q1282 456 1282 487V705Q1282 746 1257 773Q1232 800 1185 800ZM1564 540Q1564 461 1596 401Q1627 341 1686 307Q1744 273 1825 273Q1888 273 1938 296Q1989 319 2018 358Q2047 396 2047 442Q2047 490 2019 510Q1991 530 1936 530H1726Q1726 556 1746 573Q1767 590 1816 590Q1841 590 1862 585Q1884 580 1906 576Q1929 571 1957 571Q1997 571 2023 600Q2049 628 2049 678Q2049 737 1988 770Q1928 803 1830 803Q1761 803 1700 776Q1640 749 1602 690Q1564 632 1564 540ZM1888 497Q1903 497 1898 483Q1894 469 1874 454Q1854 439 1816 439Q1772 439 1750 458Q1729 477 1729 497ZM2090 540Q2090 461 2122 401Q2153 341 2212 307Q2270 273 2351 273Q2414 273 2464 296Q2515 319 2544 358Q2573 396 2573 442Q2573 490 2545 510Q2517 530 2462 530H2252Q2252 556 2272 573Q2293 590 2342 590Q2367 590 2388 585Q2410 580 2432 576Q2455 571 2483 571Q2523 571 2549 600Q2575 628 2575 678Q2575 737 2514 770Q2454 803 2356 803Q2287 803 2226 776Q2166 749 2128 690Q2090 632 2090 540ZM2414 497Q2429 497 2424 483Q2420 469 2400 454Q2380 439 2342 439Q2298 439 2276 458Q2255 477 2255 497ZM2974 800Q2919 800 2882 766Q2846 732 2836 678H2818V908Q2818 949 2795 978Q2772 1006 2725 1006Q2680 1006 2656 978Q2631 949 2631 906V532Q2631 482 2628 448Q2624 413 2621 385Q2617 343 2638 314Q2659 284 2706 278Q2767 270 2792 300Q2818 329 2818 391V439L2822 440Q2827 401 2846 364Q2864 326 2898 302Q2932 277 2984 277Q3071 277 3114 346Q3156 416 3156 532Q3156 800 2974 800ZM2814 530Q2814 546 2818 555Q2824 574 2844 582Q2863 591 2902 591Q2952 591 2970 576Q2989 561 2989 530Q2989 498 2971 484Q2953 469 2903 469Q2863 469 2844 478Q2824 486 2818 505Q2814 514 2814 530Z"/></svg></a><nav><a href="#story">The story</a><a href="#four">The four</a><a href="#grow">Grow yours</a></nav></header>
+<button class="mot" id="mot" type="button" aria-pressed="true">Motion on</button>
+<main id="top">
+
+<section class="hero"><div class="pin">
+<h1 data-w>This flower is&nbsp;sick.</h1>
+<div class="win"><video class="fill" src="/sites/streep/a/wind.mp4" poster="/sites/streep/a/wind-p.webp" muted loop playsinline autoplay></video></div>
+<img class="tul" src="/sites/streep/a/voorwint.webp" alt="Old painting of a white tulip with red stripes">
+<div class="intro"><p class="lead">White petals. Wild red stripes. And a reason nobody saw coming.</p><a class="btn" href="#grow">Grow your own</a></div>
+<div class="real"><h2>People in Holland went mad for them.</h2></div>
+</div></section>
+
+<div class="strip" aria-hidden="true"></div>
+
+<section class="price" id="story"><div class="pin">
+<div class="l"><p class="lead">In the 1630s a worker in Amsterdam made about one guilder a day. So one tulip could cost this many days of work.</p>
+<div class="count" id="cnt">3,000</div><canvas id="cv" role="img" aria-label="3,000 marks, one for every day of work"></canvas>
+<p class="src"><a href="https://fitzmuseum.cam.ac.uk/explore-our-collection/highlights/context/stories-and-histories/tulipomania">Wages and prices: Fitzwilliam Museum</a></p></div>
+<div class="r"><img class="fill" src="/sites/streep/a/hand.webp" alt="A hand holding one striped tulip"><p>For a flower.</p></div>
+</div></section>
+
+<section class="torch"><div class="pin"><img class="fill dim" src="/sites/streep/a/vosmaer.webp" alt="Dark Dutch painting of a big vase of flowers"><img class="fill lit" src="/sites/streep/a/vosmaer.webp" alt="">
+<div class="t"><h2 data-w>Painters could not leave them alone.</h2><p class="lead">Jacob Vosmaer painted this one, probably in 1613. Move your light around and find the striped ones.</p></div></div></section>
+
+<section class="brk"><div class="pin"><img class="fill a" src="/sites/streep/a/plain.webp" alt="Plain red tulips in the sun"><img class="fill b" src="/sites/streep/a/flamed.webp" alt="Yellow tulips with red flames on the petals">
+<h2 class="h1">Every now and then, a plain tulip just changed.</h2><h2 class="h2">People said it broke.</h2></div></section>
+
+<section class="virus"><div class="pin"><p class="q q1">For almost three hundred years, nobody could explain the stripes.</p><p class="q q2">Then, in 1927, Dorothy Cayley worked it out.</p><p class="q q3">It was a virus.</p><div class="sun"></div><h2 class="flaw">The flaw was the beautiful part.</h2></div></section>
+
+<section class="same"><div class="top"><h2 data-w>Same red. Same shape. Same plastic.</h2><p class="lead">That is most flowers you get today. Tap one. Something better is behind it.</p></div><div class="g" id="g"></div></section>
+
+<section class="odd"><div class="pin"><img class="fill" src="/sites/streep/a/odd.webp" alt="One red tulip standing in a field of white ones"><h2 class="t" data-w>You looked at the red one first.</h2></div></section>
+
+<section class="four" id="four"><div class="track" tabindex="0" aria-label="The four painted tulips"></div></section>
+
+<section class="ppl"><h2 data-w>For people who like the odd one.</h2><div class="m" id="m"></div></section>
+
+<section class="steps">
+<article class="card" style="background:var(--butter)"><div><h2>Picked for being odd</h2><p class="lead">The straight, perfect ones can go to somebody else. We want the one that leans.</p></div><div class="im"><img class="fill" src="/sites/streep/a/market.webp" alt="Bunches of orange tulips wrapped in brown paper"></div></article>
+<article class="card" style="background:var(--stem);color:var(--vellum)"><div><h2>Wrapped in paper</h2><p class="lead">Plain paper and a bit of string. The flower is already doing enough.</p></div><div class="im"><img class="fill" src="/sites/streep/a/florist.webp" alt="Hands tying flower stems on red paper"></div></article>
+<article class="card" style="background:var(--petal)"><div><h2>Off on a bike</h2><p class="lead">It is Holland. How else would it get to you?</p></div><div class="im"><img class="fill" src="/sites/streep/a/bike.webp" alt="Pink bike covered in flowers on an Amsterdam bridge"></div></article>
+</section>
+
+<section class="cmp"><div class="top"><h2 data-w>1613, meet today.</h2><p class="lead">Four hundred years apart. Still the same trick: some flowers, a dark wall and good light. Drag the stripe.</p></div>
+<div class="sl" id="sl"><img class="fill" src="/sites/streep/a/vosmaer.webp" alt="Painting of a vase of flowers from about 1613" style="object-position:50% 40%"><img class="fill now" src="/sites/streep/a/still.webp" alt="Photo of yellow tulips on pink cloth against a dark wall" style="object-position:50% 14%;translate:21% 0"><i></i><b style="left:22px">1613</b><b style="right:22px">Today</b><input id="cmp" type="range" min="21" max="96" value="50" aria-label="Slide between the painting and the photo"></div></section>
+
+<section class="city"><div class="pin"><video class="fill" src="/sites/streep/a/city.mp4" poster="/sites/streep/a/city-p.webp" muted loop playsinline preload="none"></video>
+<svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path id="road" fill="none" stroke="#B3173F" stroke-width="74" d="M1290 -60C1180 160 1480 280 1270 460C1090 610 880 520 900 700C912 800 1010 850 1000 980"/></svg><h2 data-w>Follow the stripe through Amsterdam.</h2></div></section>
+
+<section class="grow" id="grow"><div class="a"><div class="f"><h2 data-w style="font-size:clamp(44px,6.4vw,108px)">Now grow one that is only yours.</h2>
+<div><label for="who" class="lead">Type your name</label><input id="who" type="text" maxlength="12" autocomplete="off" spellcheck="false" value="Sanne"></div>
+<div class="facts" id="facts"></div><div class="go"><button class="btn" id="plant" type="button">Plant it below</button><span>The same name always grows the same flower.</span></div></div>
+<div class="big" id="big"></div></div><div class="garden" id="garden" aria-label="Tulips planted so far"></div></section>
+
+<section class="film"><h2 data-w>Watch it in one minute.</h2><div class="v"><video id="film" src="/sites/streep/a/film.mp4" poster="/sites/streep/a/film.webp" playsinline preload="none"></video><button id="play" type="button">Play</button></div></section>
+
+<section class="faq"><h2 data-w>Fair questions.</h2><div>
+<details open><summary>Will it make my other flowers sick?</summary><p>No. Striped tulips today are mostly bred that way, without the virus. You get the look and none of the trouble.</p></details>
+<details><summary>Did tulips really cost that much?</summary><p>A few did. In the 1630s a single tulip could go for up to 3,000 guilders, when a worker in Amsterdam made just under one guilder a day.</p></details>
+<details><summary>Who painted the four?</summary><p>Jacob Marrel, around 1635 to 1645. The names are written on the sheet, which now belongs to The Met in New York.</p></details>
+<details><summary>What does Streep mean?</summary><p>It is Dutch for stripe. Say "strayp".</p></details>
+<details><summary>Can I buy one?</summary><p>Not yet. Streep is a concept project by Daniekeys Studios. You can grow one with your name, and that one is free.</p></details>
+</div></section>
+
+<section class="end"><div class="pin"><div class="lv"><video src="/sites/streep/a/field.mp4" poster="/sites/streep/a/field-p.webp" muted loop playsinline preload="none" aria-label="A field of pink tulips showing through the word Streep"></video></div><p class="lead">Flowers for people who like the odd one.</p></div></section>
+</main>
+<footer><svg class="lg" role="img" aria-label="Streep" viewBox="0 60 3179 1000"><defs><clipPath id="lg"><path d="M279 813Q210 813 152 800Q93 786 58 756Q23 727 23 678Q23 635 49 607Q75 579 118 579Q145 579 172 588Q200 596 231 604Q262 612 298 612Q330 612 341 608Q352 605 352 595Q352 583 338 579Q325 575 293 569L221 555Q176 546 134 532Q91 517 64 488Q36 459 36 409Q36 341 96 303Q157 265 272 265Q338 265 390 278Q443 291 474 316Q505 342 505 380Q506 421 483 446Q460 471 425 471Q400 471 374 464Q349 458 320 450Q290 443 252 442Q225 440 208 445Q191 450 191 461Q191 473 211 478Q231 482 271 489L342 502Q407 513 446 530Q484 546 501 575Q518 604 518 655Q518 708 488 744Q457 779 403 796Q349 813 279 813ZM857 803Q804 803 762 779Q719 755 695 710Q671 666 671 606V430L634 435Q604 439 581 414Q558 389 558 351Q558 313 581 288Q604 264 634 268L671 273L670 205Q669 165 693 142Q717 118 763 118Q809 118 834 142Q859 165 857 205L855 273L908 266Q962 258 990 286Q1018 313 1018 351Q1018 389 990 416Q963 444 911 437L855 430V579Q855 592 864 602Q873 613 886 609Q901 605 918 592Q934 579 960 579Q999 579 1020 607Q1041 635 1041 676Q1041 708 1018 738Q996 767 955 785Q914 803 857 803ZM1185 800Q1138 800 1112 773Q1086 746 1086 705V377Q1086 334 1112 306Q1138 277 1185 277Q1232 277 1257 306Q1282 334 1282 375V396H1301Q1305 343 1341 309Q1377 275 1426 275Q1475 275 1504 305Q1532 335 1532 385Q1532 432 1505 463Q1478 494 1436 494Q1401 494 1378 478Q1354 461 1343 439Q1311 435 1296 446Q1282 456 1282 487V705Q1282 746 1257 773Q1232 800 1185 800ZM1564 540Q1564 461 1596 401Q1627 341 1686 307Q1744 273 1825 273Q1888 273 1938 296Q1989 319 2018 358Q2047 396 2047 442Q2047 490 2019 510Q1991 530 1936 530H1726Q1726 556 1746 573Q1767 590 1816 590Q1841 590 1862 585Q1884 580 1906 576Q1929 571 1957 571Q1997 571 2023 600Q2049 628 2049 678Q2049 737 1988 770Q1928 803 1830 803Q1761 803 1700 776Q1640 749 1602 690Q1564 632 1564 540ZM1888 497Q1903 497 1898 483Q1894 469 1874 454Q1854 439 1816 439Q1772 439 1750 458Q1729 477 1729 497ZM2090 540Q2090 461 2122 401Q2153 341 2212 307Q2270 273 2351 273Q2414 273 2464 296Q2515 319 2544 358Q2573 396 2573 442Q2573 490 2545 510Q2517 530 2462 530H2252Q2252 556 2272 573Q2293 590 2342 590Q2367 590 2388 585Q2410 580 2432 576Q2455 571 2483 571Q2523 571 2549 600Q2575 628 2575 678Q2575 737 2514 770Q2454 803 2356 803Q2287 803 2226 776Q2166 749 2128 690Q2090 632 2090 540ZM2414 497Q2429 497 2424 483Q2420 469 2400 454Q2380 439 2342 439Q2298 439 2276 458Q2255 477 2255 497ZM2974 800Q2919 800 2882 766Q2846 732 2836 678H2818V908Q2818 949 2795 978Q2772 1006 2725 1006Q2680 1006 2656 978Q2631 949 2631 906V532Q2631 482 2628 448Q2624 413 2621 385Q2617 343 2638 314Q2659 284 2706 278Q2767 270 2792 300Q2818 329 2818 391V439L2822 440Q2827 401 2846 364Q2864 326 2898 302Q2932 277 2984 277Q3071 277 3114 346Q3156 416 3156 532Q3156 800 2974 800ZM2814 530Q2814 546 2818 555Q2824 574 2844 582Q2863 591 2902 591Q2952 591 2970 576Q2989 561 2989 530Q2989 498 2971 484Q2953 469 2903 469Q2863 469 2844 478Q2824 486 2818 505Q2814 514 2814 530Z"/></clipPath></defs><path fill="#F7EFE2" d="M279 813Q210 813 152 800Q93 786 58 756Q23 727 23 678Q23 635 49 607Q75 579 118 579Q145 579 172 588Q200 596 231 604Q262 612 298 612Q330 612 341 608Q352 605 352 595Q352 583 338 579Q325 575 293 569L221 555Q176 546 134 532Q91 517 64 488Q36 459 36 409Q36 341 96 303Q157 265 272 265Q338 265 390 278Q443 291 474 316Q505 342 505 380Q506 421 483 446Q460 471 425 471Q400 471 374 464Q349 458 320 450Q290 443 252 442Q225 440 208 445Q191 450 191 461Q191 473 211 478Q231 482 271 489L342 502Q407 513 446 530Q484 546 501 575Q518 604 518 655Q518 708 488 744Q457 779 403 796Q349 813 279 813ZM857 803Q804 803 762 779Q719 755 695 710Q671 666 671 606V430L634 435Q604 439 581 414Q558 389 558 351Q558 313 581 288Q604 264 634 268L671 273L670 205Q669 165 693 142Q717 118 763 118Q809 118 834 142Q859 165 857 205L855 273L908 266Q962 258 990 286Q1018 313 1018 351Q1018 389 990 416Q963 444 911 437L855 430V579Q855 592 864 602Q873 613 886 609Q901 605 918 592Q934 579 960 579Q999 579 1020 607Q1041 635 1041 676Q1041 708 1018 738Q996 767 955 785Q914 803 857 803ZM1185 800Q1138 800 1112 773Q1086 746 1086 705V377Q1086 334 1112 306Q1138 277 1185 277Q1232 277 1257 306Q1282 334 1282 375V396H1301Q1305 343 1341 309Q1377 275 1426 275Q1475 275 1504 305Q1532 335 1532 385Q1532 432 1505 463Q1478 494 1436 494Q1401 494 1378 478Q1354 461 1343 439Q1311 435 1296 446Q1282 456 1282 487V705Q1282 746 1257 773Q1232 800 1185 800ZM1564 540Q1564 461 1596 401Q1627 341 1686 307Q1744 273 1825 273Q1888 273 1938 296Q1989 319 2018 358Q2047 396 2047 442Q2047 490 2019 510Q1991 530 1936 530H1726Q1726 556 1746 573Q1767 590 1816 590Q1841 590 1862 585Q1884 580 1906 576Q1929 571 1957 571Q1997 571 2023 600Q2049 628 2049 678Q2049 737 1988 770Q1928 803 1830 803Q1761 803 1700 776Q1640 749 1602 690Q1564 632 1564 540ZM1888 497Q1903 497 1898 483Q1894 469 1874 454Q1854 439 1816 439Q1772 439 1750 458Q1729 477 1729 497ZM2090 540Q2090 461 2122 401Q2153 341 2212 307Q2270 273 2351 273Q2414 273 2464 296Q2515 319 2544 358Q2573 396 2573 442Q2573 490 2545 510Q2517 530 2462 530H2252Q2252 556 2272 573Q2293 590 2342 590Q2367 590 2388 585Q2410 580 2432 576Q2455 571 2483 571Q2523 571 2549 600Q2575 628 2575 678Q2575 737 2514 770Q2454 803 2356 803Q2287 803 2226 776Q2166 749 2128 690Q2090 632 2090 540ZM2414 497Q2429 497 2424 483Q2420 469 2400 454Q2380 439 2342 439Q2298 439 2276 458Q2255 477 2255 497ZM2974 800Q2919 800 2882 766Q2846 732 2836 678H2818V908Q2818 949 2795 978Q2772 1006 2725 1006Q2680 1006 2656 978Q2631 949 2631 906V532Q2631 482 2628 448Q2624 413 2621 385Q2617 343 2638 314Q2659 284 2706 278Q2767 270 2792 300Q2818 329 2818 391V439L2822 440Q2827 401 2846 364Q2864 326 2898 302Q2932 277 2984 277Q3071 277 3114 346Q3156 416 3156 532Q3156 800 2974 800ZM2814 530Q2814 546 2818 555Q2824 574 2844 582Q2863 591 2902 591Q2952 591 2970 576Q2989 561 2989 530Q2989 498 2971 484Q2953 469 2903 469Q2863 469 2844 478Q2824 486 2818 505Q2814 514 2814 530Z"/><g clip-path="url(#lg)"><path class="ft" d="M23 -5C-3 508 82 508 69 1020C108 508 40 508 66 -5Z"/><path class="fb" d="M107 1105C179 828 20 828 123 552C81 828 281 828 209 1105Z"/><path class="ft" d="M282 -5C327 342 248 342 314 688C288 342 393 342 347 -5Z"/><path class="fb" d="M389 1105C365 636 389 636 377 167C413 636 405 636 429 1105Z"/><path class="ft" d="M490 -5C533 278 508 278 570 561C545 278 595 278 552 -5Z"/><path class="fb" d="M639 1105C675 872 673 872 725 640C704 872 727 872 691 1105Z"/><path class="ft" d="M738 -5C702 395 806 395 788 794C842 395 762 395 798 -5Z"/><path class="fb" d="M873 1105C921 682 857 682 925 259C898 682 989 682 941 1105Z"/><path class="ft" d="M1042 -5C1073 382 967 382 1011 769C993 382 1117 382 1086 -5Z"/><path class="fb" d="M1165 1105C1137 749 1258 749 1243 392C1286 749 1184 749 1213 1105Z"/><path class="ft" d="M1241 -5C1308 431 1168 431 1262 866C1225 431 1402 431 1336 -5Z"/><path class="fb" d="M1376 1105C1406 620 1386 620 1430 135C1412 620 1450 620 1419 1105Z"/><path class="ft" d="M1463 -5C1413 418 1583 418 1559 841C1633 418 1496 418 1545 -5Z"/><path class="fb" d="M1648 1105C1681 744 1581 744 1629 383C1610 744 1729 744 1696 1105Z"/><path class="ft" d="M1755 -5C1782 358 1785 358 1824 721C1808 358 1822 358 1794 -5Z"/><path class="fb" d="M1871 1105C1841 679 1879 679 1864 252C1909 679 1891 679 1920 1105Z"/><path class="ft" d="M1961 -5C1998 303 1926 303 1978 612C1957 303 2051 303 2014 -5Z"/><path class="fb" d="M2085 1105C2151 635 1997 635 2092 164C2054 635 2247 635 2180 1105Z"/><path class="ft" d="M2216 -5C2168 245 2338 245 2314 495C2385 245 2248 245 2295 -5Z"/><path class="fb" d="M2339 1105C2377 657 2252 657 2307 209C2285 657 2432 657 2393 1105Z"/><path class="ft" d="M2500 -5C2532 303 2469 303 2515 611C2496 303 2578 303 2546 -5Z"/><path class="fb" d="M2580 1105C2541 775 2622 775 2602 444C2661 775 2606 775 2645 1105Z"/><path class="ft" d="M2736 -5C2765 285 2665 285 2706 576C2689 285 2805 285 2777 -5Z"/><path class="fb" d="M2820 1105C2861 738 2828 738 2887 371C2863 738 2920 738 2879 1105Z"/><path class="ft" d="M2945 -5C2884 424 2973 424 2942 852C3034 424 2986 424 3047 -5Z"/><path class="fb" d="M3058 1105C3100 864 3037 864 3097 622C3073 864 3161 864 3119 1105Z"/></g></svg>
+<div class="z"><div><p class="n">Nice flaw.</p><p style="font-weight:600;margin-top:12px">A concept project by Daniekeys Studios</p></div><div><a href="https://www.metmuseum.org/art/collection/search/337769">Four Tulips, Jacob Marrel, The Met</a><br><a href="https://www.metmuseum.org/art/collection/search/437920">A Vase with Flowers, Jacob Vosmaer, The Met</a><br>Photos and clips from Pexels</div></div></footer>
+
+<script src="/sites/streep/a/gsap.min.js"></script><script src="/sites/streep/a/ScrollTrigger.min.js"></script>
+<script>
+function tulip(name){
+  const s=(name||'').normalize('NFD').replace(/[^A-Za-z]/g,'').toLowerCase()||'streep';
+  let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+  const r=()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  const R=(a,b)=>a+(b-a)*r();
+  const vow=(s.match(/[aeiouy]/g)||[]).length, open=Math.min(1,vow/s.length*1.7), n=Math.min(14,s.length);
+  const pal=[['#F9F1E4','#B3173F','#D9C3B4'],['#F6CB3C','#B3173F','#D9992B'],['#F9F1E4','#4A1030','#D3BFC4'],['#F7C3C6','#A8123A','#DE98A4']][(i=>(i+(i>>2))%4)(s.charCodeAt(0)-97)];
+  const f=x=>x.toFixed(1), bx=300,by=520, tall=R(.98,1.2)-.16*open, fat=.68+.34*open+R(0,.12), sharp=R(.1,1.5), fw=R(.9,1.12);
+  function petal(dir,len,W,lift,dense){
+    // axis: cubic from base, bows out by dir then rises, tip flicks by lift
+    const A=[bx+dir*8,by],B=[bx+dir*150*fat,by-len*.12],C=[bx+dir*(150+60*open)*fat,by-len*.62],D=[bx+dir*(95+150*open)*fat+lift,by-len];
+    const ax=t=>{const m=1-t;return[0,1].map(i=>m*m*m*A[i]+3*m*m*t*B[i]+3*m*t*t*C[i]+t*t*t*D[i])};
+    const wid=t=>W*Math.pow(Math.sin(Math.PI*Math.pow(Math.min(1,t),.82)),.62+.35*sharp*t)*(1-.18*t)+(1-t)*7;
+    const wob=[R(0,6),R(0,6),R(2,4)];
+    const P=(u,t)=>{const a=ax(t),b=ax(Math.min(1,t+.01)),c=ax(Math.max(0,t-.01));let dx=b[0]-c[0],dy=b[1]-c[1];const l=Math.hypot(dx,dy)||1;
+      const w=wid(t)*(1+.05*Math.sin(t*9*wob[2]/3+wob[u>0?0:1]));return[a[0]-dy/l*u*w,a[1]+dx/l*u*w]};
+    const line=p=>p.map((q,i)=>(i?'L':'M')+f(q[0])+' '+f(q[1])).join('');
+    const N=26,o=[];for(let i=0;i<=N;i++)o.push(P(-1,i/N));for(let i=N;i>=0;i--)o.push(P(1,i/N));
+    const streak=(u0,u1,t0,t1,th)=>{const a=[],b=[],k=11,ph=R(0,6);for(let i=0;i<=k;i++){const q=i/k,t=t0+(t1-t0)*q,u=u0+(u1-u0)*q+.035*Math.sin(q*5+ph),z=th*Math.pow(Math.sin(Math.PI*Math.min(1,.12+q*.88)),.8)*(1-q*.35);a.push(P(u-z,t));b.unshift(P(u+z,t))}return line(a.concat(b))+'Z'};
+    let fl='',sh='';
+    const c=Math.round((5+n)*dense);
+    // heart flame: rises from the base and feathers out
+    for(let i=0;i<c;i++){const u=(i+.5)/c*2-1;fl+=streak(u*.12,u*R(.3,.62),R(.05,.16),R(.5,.97)-Math.abs(u)*.22,R(.028,.085))}
+    // edge flames: lick in from the margin
+    for(const e of[-1,1])for(let i=0;i<c;i++){const t=.24+.7*i/c;fl+=streak(e*1.04,e*R(.35,.78),t,Math.min(.99,t+R(.13,.3)),R(.03,.1))}
+    for(let i=0;i<16;i++){const u=R(-.95,.95);sh+=streak(u*.5,u,R(.03,.3),R(.55,.98),.008)}
+    return{d:line(o)+'Z',fl,sh};
+  }
+  const L=350*tall,lf=R(-14,14);
+  const ps=[petal(-.28-.2*open,L*1.0,88*fw,-6,.6),petal(.3+.2*open,L*R(.92,1.04),88*fw,8,.6),petal(-1,L*R(.84,.98),90*fw,-R(0,40)*open,.9),petal(1,L*R(.84,.98),90*fw,R(0,40)*open,.9),petal(R(-.12,.12),L*R(.76,.92),(96+20*open)*fw,lf,1.25)];
+  const sw=R(-90,90),x2=300+sw,sd=sw>0?-1:1;
+  const stem=`M291 ${by-6}C${291+sw*.2} 700 ${x2-10} 820 ${x2-10} 1200L${x2+12} 1200C${x2+12} 820 ${309+sw*.2} 700 309 ${by-6}Z`;
+  const lx=x2+sd*R(150,215),ly=R(640,730);
+  const leaf=`M${x2} 1050C${x2+sd*8} 930 ${lx-sd*70} 840 ${lx} ${ly}C${lx+sd*30} 850 ${lx-sd*20} 980 ${x2} 1080Z`;
+  const vein=`M${x2+sd*4} 1055C${x2+sd*50} 950 ${lx-sd*22} 850 ${lx-sd*2} ${ly+16}`;
+  return{ps,stem,leaf,vein,base:pal[0],flame:pal[1],shade:pal[2]};
+}
+
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:821px)');
+/* ---- content from lists ---- */
+const strip=['Boter man','flamed','Joncker','peony','Grote geplumaceerde','fringe','Voorwint','wind-p'].map(x=>/^[A-Z]/.test(x)?`<span>${x}</span>`:`<img src="/sites/streep/a/${x}.webp" alt="">`).join('');
+$('.strip').innerHTML=`<div>${strip}</div>`.repeat(3);
+const backs=['flamed','blind','fringe','hat','peony','gerbera','hide','orange'];
+$('#g').innerHTML=Array.from({length:18},(_,i)=>`<button class="c" type="button" aria-label="Turn this flower over"><span><img src="/sites/streep/a/plastic.webp" alt="Red roses in plastic"><img src="/sites/streep/a/${backs[i*5%8]}.webp" alt=""></span></button>`).join('');
+$$('.c').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+const med=x=>/^v:/.test(x)?`<video src="/sites/streep/a/${x.slice(2)}.mp4" poster="/sites/streep/a/${x.slice(2)}-p.webp" muted loop playsinline preload="none"></video>`:`<img src="/sites/streep/a/${x}.webp" alt="">`;
+$('.track').innerHTML=[
+['boter','Butter Man','Boter man','#F6CB3C','#2A0A18','flamed','yellow','left:36vw','Loose, thin and falling open in every direction. The odd one among the odd ones, so probably our favourite.'],
+['joncker','Noble&shy;man','Joncker','#F3A9B4','#2A0A18','blind','peony','left:40vw','A young gentleman. Straight back, quiet stripes, very good posture. The easiest one to bring home to your mother.'],
+['grote','The Great Plumed One','Grote geplumaceerde','#2F5D43','#F7EFE2','fringe','hide','left:35vw','Feathered all the way round, like a hat at a wedding. It got the longest name on the sheet and it knows why.'],
+['voorwint','With the Wind','Voorwint','#B3173F','#F7EFE2','v:wind','mill','left:31vw','Leans over like somebody just opened a door. The biggest stripes of the four, and the least interested in standing still.']
+].map(p=>`<article class="pan" style="background:${p[3]};color:${p[4]}"><div class="ph p1">${med(p[5])}</div><h3${p[1].length>15?' style="font-size:min(9.6vw,19vh)"':''}>${p[1].replace('&shy;','')}</h3><img class="tl" style="${p[7]}" src="/sites/streep/a/${p[0]}.webp" alt="Painted tulip, ${p[2]}"><div class="ph p2">${med(p[6])}</div><div class="x"><b>${p[2]}</b><p>${p[8]}</p></div></article>`).join('');
+$('#m').innerHTML=[['hide',5,'4/5',0],['v:her',7,'16/11',120,1],['gerbera',4,'4/5',0],['hat',4,'4/5',90],['window',4,'4/5',-60],['v:him',3,'9/15',60],['orange',5,'4/5',0],['eye',4,'3/4',130]].map(([x,s,a,t,w])=>`<figure class="${w?'wide':''}" style="grid-column:span ${s};aspect-ratio:${a};margin-top:${t}px">${med(x)}</figure>`).join('');
+/* ---- compare slider ---- */
+$('#cmp').oninput=e=>$('#sl').style.setProperty('--p',e.target.value+'%');
+/* ---- marks ---- */
+const cv=$('#cv'),cx=cv.getContext('2d');let done=3000;
+const marks=n=>{done=n;const d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;if(cv.width!==Math.round(W*d)){cv.width=Math.round(W*d)}if(cv.height!==Math.round(H*d))cv.height=Math.round(H*d);
+cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);const c=Math.max(30,Math.round(Math.sqrt(3000*W/H*1.35))),r=Math.ceil(3000/c),w=W/c,h=H/r;
+for(let i=0;i<3000;i++){cx.fillStyle=i<n?(i>n-c&&n<3000?'#F6CB3C':'#F3A9B4'):'#4a1c2e';const x=i%c*w,y=(i/c|0)*h;cx.beginPath();cx.moveTo(x+w*.3,y+h*.9);cx.quadraticCurveTo(x+w*.05,y+h*.45,x+w*.5,y+h*.06);cx.quadraticCurveTo(x+w*.95,y+h*.45,x+w*.7,y+h*.9);cx.fill()}};
+const ro=new ResizeObserver(()=>marks(done));ro.observe(cv);
+/* ---- torch ---- */
+const tp=$('.torch .pin'),lit=$('.torch .lit');let hand=false;
+const beam=(x,y)=>{lit.style.setProperty('--x',x+'px');lit.style.setProperty('--y',y+'px')};
+tp.addEventListener('pointermove',e=>{hand=true;const b=tp.getBoundingClientRect();if(window.gsap&&!calm){gsap.to(pos,{x:e.clientX-b.left,y:e.clientY-b.top,duration:.5,overwrite:true,onUpdate:()=>beam(pos.x,pos.y)})}else beam(e.clientX-b.left,e.clientY-b.top)});
+const pos={x:innerWidth*.6,y:innerHeight*.4};lit.style.setProperty('--r',Math.max(150,innerWidth*.16)+'px');
+/* ---- tulips from names ---- */
+let uid=0;const F=[['#B3173F','#F7EFE2','white and flame'],['#F3A9B4','#2A0A18','butter and flame'],['#F6CB3C','#2A0A18','white and dark'],['#2F5D43','#F7EFE2','pink and flame']];
+const clean=n=>n.normalize('NFD').replace(/[^A-Za-z]/g,'').toLowerCase()||'streep',kind=s=>{const i=s.charCodeAt(0)-97;return(i+(i>>2))%4};
+const draw=n=>{const t=tulip(n),u='t'+(++uid);return`<svg viewBox="0 100 600 1100" role="img" aria-label="Striped tulip"><g class="st"><path d="${t.leaf}" fill="#8FA878"/><path d="${t.vein}" stroke="#5E7D54" fill="none" stroke-width="3"/><path d="${t.stem}" fill="#9DB48A"/></g>${t.ps.map((p,i)=>`<g class="pt"><clipPath id="${u+i}"><path d="${p.d}"/></clipPath><path d="${p.d}" fill="${t.base}"/><g clip-path="url(#${u+i})"><path d="${p.sh}" fill="${t.shade}"/><path class="fl" d="${p.fl}" fill="${t.flame}"/></g><path d="${p.d}" fill="none" stroke="${t.flame}" stroke-opacity=".55" stroke-width="1.6"/></g>`).join('')}</svg>`};
+const anim=el=>{if(calm||!window.gsap||off)return;gsap.from(el.querySelectorAll('.pt'),{scale:.25,rotation:i=>[-14,14,-34,34,0][i],svgOrigin:'300 520',duration:.9,ease:'back.out(1.7)',stagger:.05});gsap.from(el.querySelectorAll('.fl'),{scaleY:0,svgOrigin:'300 520',duration:1,delay:.25,ease:'power2.out',stagger:.05})};
+let off=false;const who=$('#who');
+const grow=()=>{const s=clean(who.value),k=kind(s),v=(s.match(/[aeiouy]/g)||[]).length,o=v/s.length;$('.grow').style.setProperty('--fb',F[k][0]);$('.grow').style.setProperty('--fi',F[k][1]);
+who.style.setProperty('--k',Math.min(1,(innerWidth<821?8.5:7)/Math.max(1,who.value.length)));$('#big').innerHTML=draw(s);anim($('#big'));
+$('#facts').innerHTML=`<div><b>${s[0].toUpperCase()}</b>picks the colours: ${F[k][2]}</div><div><b>${s.length}</b>${s.length>1?'letters':'letter'}. More letters, more flame</div><div><b>${v}</b>${v===1?'vowel':'vowels'}, so it ${o>.45?'opens wide':o>.3?'is half open':'stays shut'}</div>`};
+who.oninput=grow;grow();
+const bed=['Joost','Femke','Bram','Noor','Kees'];const plot=(n,a)=>{const d=document.createElement('div'),b=document.createElement('span');b.textContent=n;d.innerHTML=draw(clean(n));d.prepend(b);const g=$('#garden');g.prepend(d);while(g.children.length>8)g.lastChild.remove();if(a&&window.gsap&&!calm&&!off){gsap.from(d.lastChild,{yPercent:110,duration:1.1,ease:'back.out(1.3)'});anim(d)}};
+bed.forEach(n=>plot(n));$('#plant').onclick=()=>{plot(who.value.trim()||'Streep',true);$('#garden').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};
+/* ---- film ---- */
+const film=$('#film');$('#play').onclick=()=>{film.controls=true;film.play().catch(()=>{});$('#play').hidden=true};
+/* ---- clips play only while seen ---- */
+const vids=$$('video:not(#film)'),seen=new Set(),run=v=>{if(!off&&!calm&&seen.has(v))v.play().catch(()=>{});else v.pause()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target);run(e.target)}),{rootMargin:'20%'});vids.forEach(v=>{v.muted=true;io.observe(v)});
+$('#mot').onclick=e=>{off=!off;e.target.textContent=off?'Motion off':'Motion on';e.target.setAttribute('aria-pressed',!off);document.body.classList.toggle('still',off);vids.forEach(run);if(window.gsap)gsap.globalTimeline.timeScale(off?1000:1)};
+/* ---- scroll motion ---- */
+if(window.gsap&&window.ScrollTrigger&&!calm){
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+$$('[data-w]').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true"><i>${w}</i></span>`).join(' ')});
+const words=(h,o)=>gsap.from(h.querySelectorAll('.w>i'),{yPercent:115,rotation:7,duration:.95,ease:'back.out(1.5)',stagger:.07,...o});
+$$('[data-w]').forEach(h=>h.tagName==='H1'?words(h,{delay:.15}):words(h,{scrollTrigger:{trigger:h,start:'top 86%'}}));
+gsap.to('.bar',{scaleY:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+ScrollTrigger.create({start:0,end:'max',onUpdate:s=>$('.nav').classList.toggle('up',s.direction>0&&s.scroll()>300)});
+const pin=(t,len,extra)=>gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:t,start:'top top',end:'+='+len+'%',pin:true,scrub:.6,...extra}});
+/* hero: one stripe opens into the whole field */
+gsap.from('.hero .tul',{yPercent:60,rotation:16,duration:1.5,ease:'back.out(1.2)'});gsap.from('#wAp',{attr:{d:'M.7 -.02C.7 .25 .7 .5 .7 1.02L.7 1.02C.7 .6 .7 .34 .7 -.02Z'},duration:1.2,delay:.35,ease:'power3.out'});gsap.fromTo('.intro>*',{y:40,autoAlpha:0},{y:0,autoAlpha:1,stagger:.12,delay:.8,duration:.7});
+gsap.set('.real',{autoAlpha:0});
+pin('.hero .pin',170).to('#wAp',{attr:{d:'M-.3 -.02C-.42 .25 -.2 .5 -.3 1.02L1.3 1.02C1.42 .6 1.2 .34 1.3 -.02Z'},duration:1,ease:'power1.in'},0).to('.hero .tul',{xPercent:75,rotation:22,duration:.9},0).to('.hero h1',{xPercent:-115,duration:.9,ease:'power1.in'},0).to('.intro',{autoAlpha:0,y:-60,duration:.3},0).fromTo('.hero video',{scale:1.25},{scale:1,duration:1.4},0).to('.real',{autoAlpha:1,duration:.15},.95).from('.real h2',{yPercent:60,duration:.35,ease:'power2.out'},.95).to({},{duration:.35});
+/* price */
+const n={v:1};marks(1);$('#cnt').textContent='1';
+pin('.price .pin',190).to(n,{v:3000,duration:1,ease:'power2.in',onUpdate:()=>{const k=Math.round(n.v);$('#cnt').textContent=k.toLocaleString('en-US');marks(k)}}).fromTo('.price .r',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.6},.42).fromTo('.price .r img',{scale:1.5},{scale:1,duration:.7},.42).from('.price .r p',{yPercent:140,duration:.2},1.02).to({},{duration:.25});
+/* torch wanders until someone takes it */
+gsap.to({},{duration:9,repeat:-1,onUpdate(){if(hand||off||!ScrollTrigger.isInViewport(tp))return;const a=this.progress()*Math.PI*2;pos.x=innerWidth*(.56+.24*Math.cos(a));pos.y=innerHeight*(.4+.2*Math.sin(a*2));beam(pos.x,pos.y)}});
+/* break */
+const bp=$$('#wB path');bp.forEach(p=>gsap.set(p,{attr:{transform:''}}));const bw={v:0};const setB=()=>bp.forEach((p,i)=>{const c=+p.dataset.c,k=Math.max(0,bw.v*4.8-(i*7%9)*.1);p.setAttribute('transform',`translate(${c} 0) scale(${k} 1) translate(${-c} 0)`)});const setC=()=>{setB();$('.brk .b').style.clipPath=bw.v>.985?'none':''};setB();
+gsap.set('.brk .h2',{autoAlpha:0});
+pin('.brk .pin',190).fromTo('.brk .a',{scale:1.2},{scale:1,duration:1.6},0).to(bw,{v:1,duration:1.1,onUpdate:setC},.35).fromTo('.brk .b',{scale:1.25},{scale:1,duration:1.4},.35).to('.brk .h1',{autoAlpha:0,yPercent:-40,duration:.2},.75).fromTo('.brk .h2',{yPercent:50},{autoAlpha:1,yPercent:0,duration:.25},.95).to({},{duration:.25});
+/* virus */
+gsap.set('.q2,.q3',{autoAlpha:0});gsap.set('.sun',{scale:0});gsap.set('.flaw',{autoAlpha:0});
+pin('.virus .pin',260).from('.q1',{autoAlpha:0,duration:.25}).to('.q1',{autoAlpha:0,duration:.2},'+=.35').to('.q2',{autoAlpha:1,duration:.25}).to('.q2',{autoAlpha:0,duration:.2},'+=.35').to('.q3',{autoAlpha:1,duration:.3},'+=.1').to('.q3',{autoAlpha:0,duration:.05},'+=.5').to('.sun',{scale:1,duration:.7,ease:'power2.in'},'<').to('.flaw',{autoAlpha:1,duration:.05},'<.35').from('.flaw',{scale:.5,rotation:-6,duration:.4,ease:'back.out(1.6)'},'<').to({},{duration:.4});
+/* same */
+gsap.from('.c',{y:140,autoAlpha:0,duration:.6,stagger:.035,ease:'power3.out',scrollTrigger:{trigger:'#g',start:'top 82%'}});
+ScrollTrigger.create({trigger:'#g',start:'top 25%',once:true,onEnter:()=>$$('.c')[8].classList.add('on')});
+/* parallax */
+gsap.fromTo('.odd .fill',{yPercent:-13},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.odd',start:'top bottom',end:'bottom top',scrub:true}});
+$$('.ppl figure').forEach((f,i)=>{gsap.fromTo(f.firstChild,{yPercent:-13},{yPercent:0,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}});gsap.from(f,{clipPath:i%2?'inset(0 100% 0 0)':'inset(100% 0 0 0)',duration:1.1,ease:'power3.inOut',scrollTrigger:{trigger:f,start:'top 88%'}});if(wide.matches)gsap.to(f,{y:[-70,40,-110,20,-60,-130,30,-90][i],ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:1}})});
+$$('.card').forEach((c,i)=>{gsap.from(c.querySelector('.im img'),{scale:1.35,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'top top',scrub:true}});gsap.from(c.querySelector('h2'),{xPercent:-30,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'top top',scrub:true}})});
+/* four, sideways */
+const mm=gsap.matchMedia();mm.add('(min-width:821px)',()=>{const tr=$('.track'),d=()=>tr.scrollWidth-innerWidth;const m=gsap.to(tr,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'.four',start:'top top',end:()=>'+='+d(),pin:true,scrub:.6,invalidateOnRefresh:true}});
+$$('.pan').forEach(p=>{const o={containerAnimation:m,trigger:p,start:'left right',end:'right left',scrub:true};gsap.fromTo(p.querySelector('.tl'),{xPercent:45,rotation:7},{xPercent:-45,rotation:-7,ease:'none',scrollTrigger:{...o}});gsap.fromTo(p.querySelector('.p1>*'),{xPercent:-15},{xPercent:0,ease:'none',scrollTrigger:{...o}});gsap.fromTo(p.querySelector('.p2'),{x:200},{x:-200,ease:'none',scrollTrigger:{...o}})})});
+/* compare nudge */
+const cp={v:88};gsap.fromTo(cp,{v:88},{v:50,duration:1.6,ease:'back.out(1.6)',onUpdate:()=>{$('#sl').style.setProperty('--p',cp.v+'%');$('#cmp').value=cp.v},scrollTrigger:{trigger:'#sl',start:'top 60%'}});
+/* city stripe */
+const rd=$('#road'),L=rd.getTotalLength();gsap.set(rd,{strokeDasharray:L,strokeDashoffset:L});pin('.city .pin',110).to(rd,{strokeDashoffset:0,duration:1}).fromTo('.city video',{scale:1.2},{scale:1,duration:1},0);
+/* grow, garden, film */
+ScrollTrigger.create({trigger:'#big',start:'top 60%',once:true,onEnter:()=>anim($('#big'))});
+gsap.from('#garden>div svg',{yPercent:110,duration:1.1,stagger:.09,ease:'back.out(1.3)',scrollTrigger:{trigger:'#garden',start:'top 75%'}});
+gsap.fromTo('.film .v',{scale:.72,rotation:-3},{scale:1,rotation:0,ease:'none',scrollTrigger:{trigger:'.film .v',start:'top bottom',end:'top 25%',scrub:true}});
+gsap.from('.faq details',{x:120,autoAlpha:0,stagger:.08,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.faq',start:'top 60%'}});
+/* end */
+pin('.end .pin',90).fromTo('.lv',{scale:3.4,xPercent:18},{scale:1,xPercent:0,duration:1,ease:'power2.out'}).from('.end p',{autoAlpha:0,y:40,duration:.25},.75);
+gsap.from('footer .ft',{scaleY:0,transformOrigin:'50% 0%',stagger:.04,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 60%'}});gsap.from('footer .fb',{scaleY:0,transformOrigin:'50% 100%',stagger:.04,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 60%'}});
+document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());addEventListener('load',()=>ScrollTrigger.refresh());
+}else marks(3000);
+}
+</script>
+<script>if(window.self!==window.top)document.getElementById('mot').hidden=true;</script>
+<!-- Daniekeys Studios portfolio badge: links back to the case study on daniekeysstudios.com. -->
+<a id="dk-badge" href="/work/streep" aria-label="Made by Daniekeys Studios. Back to the case study" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:#111111;color:#F4F3EF;font:500 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.25)">
+<img src="/brand/daniekeys-studios-light.png" alt="" width="98" height="12" style="display:block;width:98px;height:12px">
+<span>Case study &#8594;</span>
+</a>
+<script>if (window.self !== window.top) document.getElementById("dk-badge").remove();</script>
+</body>
+</html>

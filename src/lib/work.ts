@@ -1,6 +1,6 @@
 import { film, image, local, localFilm, type Media } from "./media";
 
-export type Industry = "food" | "edu" | "mkt" | "creative" | "fin" | "estate" | "arts" | "travel";
+export type Industry = "food" | "edu" | "mkt" | "creative" | "fin" | "estate" | "arts" | "travel" | "flowers";
 export type Service = "brand" | "web" | "motion" | "social";
 
 export const INDUSTRIES: { value: Industry; label: string; menu: string }[] = [
@@ -12,6 +12,7 @@ export const INDUSTRIES: { value: Industry; label: string; menu: string }[] = [
   { value: "estate", label: "Real estate", menu: "real estate" },
   { value: "arts", label: "Arts and culture", menu: "arts and culture" },
   { value: "travel", label: "Hospitality and travel", menu: "hospitality and travel" },
+  { value: "flowers", label: "Flowers and gifts", menu: "flowers and gifts" },
 ];
 
 export const SERVICES: { value: Service; label: string; menu: string }[] = [
@@ -41,6 +42,20 @@ export type WorkItem = {
 const T = (name: string, alt: string) => image(name, alt);
 
 export const WORK: WorkItem[] = [
+  {
+    title: "Streep",
+    blurb: "A Dutch flower brand for people who like the odd one, built on the striped tulips that once sent Holland mad.",
+    media: local("/media/streep/shopfront.jpg", "A red Amsterdam shopfront with the Streep sign and a yellow window poster that says Nice flaw"),
+    thumb: "/media/streep/shopfront.jpg",
+    wide: true, industry: "flowers", service: "brand", concept: true, caseStudy: "streep", year: 2026,
+  },
+  {
+    title: "Streep, website",
+    blurb: "Scroll through the whole story, light up an old painting with your mouse, then type your name and grow a striped tulip that is only yours.",
+    media: { kind: "image", src: "/sites/streep/preview-desktop.jpg", alt: "Streep website" },
+    thumb: "/sites/streep/preview-desktop.jpg",
+    wide: true, industry: "flowers", service: "web", concept: true, caseStudy: "streep", href: "/work/streep/site", year: 2026,
+  },
   {
     title: "Sahl House",
     blurb: "A Doha hotel built around the hour the heat breaks. One drawn stroke for Arabic and Latin, six colours from dawn to night.",
